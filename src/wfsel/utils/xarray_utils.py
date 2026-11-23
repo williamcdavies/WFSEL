@@ -92,7 +92,7 @@ def clip_to_geographic_bounding_box(
     xr.Dataset
         A dataset
     """
-    clipped_dataset = dataset.sel(
+    return dataset.sel(
         lat=slice(
             geographic_bounding_box.lat_min,
             geographic_bounding_box.lat_max,
@@ -102,8 +102,6 @@ def clip_to_geographic_bounding_box(
             geographic_bounding_box.lon_max,
         ),
     )
-
-    return clipped_dataset
 
 
 def compute_spatial_mean(
@@ -122,7 +120,7 @@ def compute_spatial_mean(
     float
         A spatial mean
     """
-    spatial_mean = float(
+    return float(
         dataarray
         .mean(
             [
@@ -133,8 +131,6 @@ def compute_spatial_mean(
         )
         .item(),
     )
-
-    return spatial_mean
 
 
 def compute_spatial_coverage(

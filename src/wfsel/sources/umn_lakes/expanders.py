@@ -28,7 +28,7 @@ def expand_umn_lakes_product_dataframe(
         A UMN Lakes product dataframe
     """
     dataframe = umn_lakes_product_dataframe.copy()
-    
+
     timestamp_series = pd.to_datetime(
         dataframe[UMN_LAKES_PRODUCT_COLUMN_NAME_DATE],
         format=DATE_FORMAT_YYYYMMDD
