@@ -416,13 +416,15 @@ def main(
                     )
 
     fig = build_figure(
-            nrows           = 3,
-            ncols           = 1,
-            plotter_fns     = plotter_fns,
-            decorator_fns   = decorator_fns,
-            figsize         = (6.4, 4.8),
-            sharex          = True,
-            sharey          = False,
+            3,
+            1,
+            plotter_fns,
+            decorator_fns,
+            kwargs  = {
+                        "figsize":  (6.4, 4.8),
+                        "sharex":   True,
+                        "sharey":    False
+                    }
         )
 
     to_png(

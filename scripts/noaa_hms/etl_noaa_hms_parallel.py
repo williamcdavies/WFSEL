@@ -36,7 +36,7 @@ from wfsel.exit_codes           import (
                                     EXIT_SUCCESS,
                                 )
 from wfsel.io.models            import CompletedProcessLog
-from wfsel.io.openers           import open_file_in_append
+from wfsel.io.openers           import open_file_in_append_mode
 from wfsel.io.writers           import to_log
 from wfsel.utils.argparse_utils import (
                                     arguments_are_valid as _arguments_are_valid,
@@ -322,7 +322,7 @@ def main(
 
     with (
         ThreadPoolExecutor(max_workers = MAX_WORKERS)   as executor,
-        open_file_in_append(args.output)                as logstream,
+        open_file_in_append_mode(args.output)                as logstream,
     ):
         futures = submit_etl_noaa_hmss(
                     executor,

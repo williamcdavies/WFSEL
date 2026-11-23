@@ -40,7 +40,7 @@ from wfsel.plot.literals                import (
 from wfsel.plot.builders                import build_figure
 from wfsel.sources.umn_lakes.arguments  import (
                                             add_argument_umn_lakes_id,
-                                            add_argument_umn_lakes_product_dir_path,
+                                            add_argument_umn_lakes_product_directory_path,
                                         )
 from wfsel.sources.umn_lakes.literals   import (
                                             UMN_LAKES_PRODUCT_COLUMN_NAME_DATE,
@@ -59,7 +59,7 @@ from wfsel.utils.argparse_utils         import (
                                             build_parser        as _build_parser,
                                             argument_is_dir,
                                         )
-from wfsel.utils.pandas_utils           import filter_df_by_index
+from wfsel.utils.pandas_utils           import filter_dataframe_by_index
 from wfsel.time.literals                import DATE_FORMAT_YYYYMMDD, DATE_FORMAT_YYYYJJJ
 
 PROG    = "view_umn_lakes_product.py"
@@ -92,7 +92,7 @@ def build_parser(
                 parser,
                 positional_arguments    = [
                                             add_argument_umn_lakes_id,
-                                            add_argument_umn_lakes_product_dir_path,
+                                            add_argument_umn_lakes_product_directory_path,
                                         ],
                 optional_arguments      = [
                                             add_argument_output,
@@ -158,7 +158,7 @@ def filter_year_to_umn_lakes_product_df_by_index(
         A mapping of year to UMN Lakes product dataframe
     """
     for year, umn_lakes_product_df in year_to_umn_lakes_product_df.items():
-        year_to_umn_lakes_product_df[year]  = filter_df_by_index(
+        year_to_umn_lakes_product_df[year]  = filter_dataframe_by_index(
                                                 umn_lakes_product_df,
                                                 index_name,
                                                 index_values,
@@ -542,10 +542,10 @@ def main(
                     )
 
     fig = build_figure(
-            nrows           = len(years),
-            ncols           = 1,
-            plotter_fns     = plotter_fns,
-            decorator_fns   = decorator_fns,
+            len(years),
+            1,
+            plotter_fns,
+            decorator_fns,
         )
 
     to_svg(

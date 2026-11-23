@@ -28,10 +28,6 @@ from wfsel.exit_codes                       import (
                                                 EXIT_SUCCESS,
                                             )
 from wfsel.io.writers                       import to_svg
-from wfsel.math.literals                    import (
-                                                DIMENSION_2,
-                                                DIMENSION_3,
-                                            )
 from wfsel.plot.arguments                   import (
                                                 add_argument_azimuth,
                                                 add_argument_dimension,
@@ -45,8 +41,8 @@ from wfsel.plot.literals                    import (
                                             )
 from wfsel.plot.plotters                    import (
                                                 plot_colorbar,
-                                                plot_kde_2d,
-                                                plot_kde_3d,
+                                                plot_gaussian_kde_2d,
+                                                plot_gaussian_kde_3d,
                                             )
 from wfsel.sources.esa_lakes.arguments      import (
                                                 add_argument_esa_lakes_high_smoke_year_observations_anomaly_csv_path,
@@ -139,14 +135,14 @@ def arguments_are_valid(
     bool
         True if all arguments are valid, False otherwise
     """
-    if (    arguments.dimension == DIMENSION_3
+    if (    arguments.dimension == 3
         and arguments.elevation is None
     ):
         message = "expected argument elevation to be set if --dimension=3 is true"
 
         raise ValueError(message)
 
-    if (    arguments.dimension == DIMENSION_3
+    if (    arguments.dimension == 3
         and arguments.azimuth is None
     ):
         message = "expected argument azimuth to be set if --dimension=3 is true"
@@ -314,18 +310,18 @@ def plot_high_smoke_ax_2d(
         ser     = esa_lakes_high_smoke_year_observations_anomaly_df[column_name]
         colour  = HIGH_SMOKE_AX_CMAP(i / max(len(column_names) - 1, 1))
 
-        plot_kde_2d(
+        plot_gaussian_kde_2d(
             high_smoke_ax,
-            ser     = ser,
+            series  = ser,
             color   = colour,
         )
 
     plot_colorbar(
         high_smoke_ax,
-        cmap    = HIGH_SMOKE_AX_CMAP,
-        vmin    = 1,
-        vmax    = len(column_names),
-        label   = HIGH_SMOKE_AX_ZAXIS_LABEL,
+        colour_map  = HIGH_SMOKE_AX_CMAP,
+        value_min   = 1,
+        value_max   = len(column_names),
+        label       = HIGH_SMOKE_AX_ZAXIS_LABEL,
     )
 
 
@@ -350,18 +346,18 @@ def plot_low_smoke_ax_2d(
         ser     = esa_lakes_low_smoke_year_observations_anomaly_df[column_name]
         colour  = LOW_SMOKE_AX_CMAP(i / max(len(column_names) - 1, 1))
 
-        plot_kde_2d(
+        plot_gaussian_kde_2d(
             low_smoke_ax,
-            ser     = ser,
+            series  = ser,
             color   = colour,
         )
 
     plot_colorbar(
         low_smoke_ax,
-        cmap    = LOW_SMOKE_AX_CMAP,
-        vmin    = 1,
-        vmax    = len(column_names),
-        label   = LOW_SMOKE_AX_ZAXIS_LABEL,
+        colour_map  = LOW_SMOKE_AX_CMAP,
+        value_min   = 1,
+        value_max   = len(column_names),
+        label       = LOW_SMOKE_AX_ZAXIS_LABEL,
     )
 
 
@@ -386,11 +382,11 @@ def plot_high_smoke_ax_3d(
         ser     = esa_lakes_high_smoke_year_observations_anomaly_df[column_name]
         colour  = HIGH_SMOKE_AX_CMAP(i / max(len(column_names) - 1, 1))
 
-        plot_kde_3d(
+        plot_gaussian_kde_3d(
             high_smoke_ax,
-            ser     = ser,
-            z_value = i,
-            color   = colour,
+            series      = ser,
+            z_values    = pd.Series(i),
+            color       = colour,
         )
 
 
@@ -415,11 +411,11 @@ def plot_low_smoke_ax_3d(
         ser     = esa_lakes_low_smoke_year_observations_anomaly_df[column_name]
         colour  = LOW_SMOKE_AX_CMAP(i / max(len(column_names) - 1, 1))
 
-        plot_kde_3d(
+        plot_gaussian_kde_3d(
             low_smoke_ax,
-            ser     = ser,
-            z_value = i,
-            color   = colour,
+            series      = ser,
+            z_values    = pd.Series(i),
+            color       = colour,
         )
 
 # ----------------------------------------------------------------------
@@ -571,7 +567,7 @@ def main(
                         args.esa_lakes_week_last,
                     )
 
-    if args.dimension == DIMENSION_2:
+    if args.dimension == 2:
         fig = build_figure_2d(
                 high_smoke_year_observations_anomaly_df,
                 low_smoke_year_observations_anomaly_df,

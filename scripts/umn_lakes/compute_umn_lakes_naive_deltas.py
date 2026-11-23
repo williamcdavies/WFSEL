@@ -31,7 +31,7 @@ from wfsel.exit_codes                   import (
                                             EXIT_SUCCESS,
                                         )
 from wfsel.io.writers                   import to_csv
-from wfsel.sources.umn_lakes.arguments  import add_argument_umn_lakes_product_dir_path
+from wfsel.sources.umn_lakes.arguments  import add_argument_umn_lakes_product_directory_path
 from wfsel.sources.umn_lakes.literals   import (
                                             UMN_LAKES_PRODUCT_COLUMN_NAME_DATE,
                                             UMN_LAKES_PRODUCT_COLUMN_NAME_FIELD,
@@ -83,7 +83,7 @@ def build_parser(
     parser  = _build_parser(
                 parser,
                 positional_arguments    = [
-                                            add_argument_umn_lakes_product_dir_path,
+                                            add_argument_umn_lakes_product_directory_path,
                                         ],
                 optional_arguments      = [
                                             add_argument_output,

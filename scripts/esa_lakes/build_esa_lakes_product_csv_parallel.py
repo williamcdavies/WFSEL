@@ -30,10 +30,10 @@ from wfsel.exit_codes                   import (
                                         )
 from wfsel.io.finders                   import find_file_paths_by_extension
 from wfsel.io.models                    import CompletedProcessLog
-from wfsel.io.openers                   import open_file_in_append
+from wfsel.io.openers                   import open_file_in_append_mode
 from wfsel.io.writers                   import to_log
 from wfsel.sources.esa_lakes.arguments  import (
-                                            add_argument_esa_lakes_product_dir_path,
+                                            add_argument_esa_lakes_product_directory_path,
                                             add_argument_esa_lakes_metadata_csv_path,
                                             add_argument_esa_lakes_static_lake_mask_nc_path,
                                         )
@@ -72,7 +72,7 @@ def build_parser(
                 positional_arguments    = [
                     add_argument_esa_lakes_metadata_csv_path,
                     add_argument_esa_lakes_static_lake_mask_nc_path,
-                    add_argument_esa_lakes_product_dir_path,
+                    add_argument_esa_lakes_product_directory_path,
                 ],
                 optional_arguments      = [
                     add_argument_output,
@@ -349,7 +349,7 @@ def main(
 
     with (
         ThreadPoolExecutor(max_workers = MAX_WORKERS)   as executor,
-        open_file_in_append(args.output)                as logstream,
+        open_file_in_append_mode(args.output)           as logstream,
     ):
         futures = submit_build_esa_lakes_product_csvs(
                     executor,
