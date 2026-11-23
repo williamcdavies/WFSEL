@@ -6,8 +6,8 @@ File headers should be of the following format:
 
 ```python
 """
-Filename:   <filename>
-Author:     <author>
+Filename: <filename>
+Author: <author>
 """
 ```
 
@@ -17,8 +17,8 @@ The filename field should include the file's extension. If the file belongs to a
 > 
 > ```python
 > """
-> Filename:   wfsel.exit_codes.py
-> Author:     William Chuter-Davies
+> Filename: wfsel.exit_codes.py
+> Author: William Chuter-Davies
 > """
 > ```
 
@@ -32,13 +32,14 @@ These categories should be explicitly documented:
 
 ```python
 # Standard Library Imports
-
+# ...
 # Related Third-party Imports
-
+# ...
 # Local Application/Library Specific Imports
+# ...
 ```
 
-Imports should be ordered alphabetically within each category. `import X` style imports should be separated from `from X import Y` style imports by exactly one newline. Categories with no imports should not be included.
+Categories with no imports should not be included.
 
 ### Classes
 
@@ -46,13 +47,13 @@ Imports should be ordered alphabetically within each category. `import X` style 
 Dataclasses should be of the following template:
 
 ```python
-@dataclass(kw_only = True)
+@dataclass(kw_only=True)
 class <class_name>:
     """Encapsulate a <class_name>."""
 
-    <parameter_name>:   <parameter_type>
-    <parameter_name>:   <parameter_type>
-    <parameter_name>:   <parameter_type>
+    <parameter_name>: <parameter_type>
+    <parameter_name>: <parameter_type>
+    <parameter_name>: <parameter_type>
 ```
 
 ### Functions
@@ -77,11 +78,11 @@ def add_argument_<argument_name>(
     """
     parser.add_argument(
         "<argument_name>",
-        type = <argument_type>
+        type=<argument_type>
     )
 ```
 
-`metavar = <metavar>` shoould be passed to the `add_argument` call for all arguments that accept a value.
+`metavar=<metavar>` should be passed to the `add_argument` call for all arguments that accept a value.
 
 #### Calling Functions
 Function calls should not be nested, except in which the assignment of an intermediate variable would not aid debugging, e.g. `sys.exit(main())`.
@@ -90,8 +91,8 @@ Function calls should not be nested, except in which the assignment of an interm
 >
 > ```python
 > # correct
-> file_paths          = dir_path.glob(f"**/*.{extension}")
-> sorted_file_paths   = sorted(file_paths)
+> file_paths = dir_path.glob(f"**/*.{extension}")
+> sorted_file_paths = sorted(file_paths)
 >
 > # incorrect
 > sorted_file_paths = sorted(dir_path.glob(f"**/*.{extension}"))
@@ -117,10 +118,10 @@ def read_<file_name>_<file_extension>(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            <file_name>_<file_extension>_path,
-            index_col = <index_col>,
-        )
+    df = pd.read_csv(
+        <file_name>_<file_extension>_path,
+        index_col=<index_col>,
+    )
 
     return df
 ```
@@ -143,21 +144,20 @@ Scripts should be of the following template:
 
 ```python
 """
-Filename:   <filename>
-Author:     <author>
+Filename: <filename>
+Author: <author>
 """
 
 # <imports>
 
-PROG    = "<filename>"
-DESC    = "<description>"
+PROGRAM_NAME = "<filename>"
+PROGRAM_DESCRIPTION = "<description>"
 
 
 # ----------------------------------------------------------------------
 # setup functions
 # ----------------------------------------------------------------------
-def build_parser(
-) -> ArgumentParser:
+def build_parser() -> ArgumentParser:
     ...
 
 
@@ -170,8 +170,7 @@ def arguments_are_valid(
 # ----------------------------------------------------------------------
 # main
 # ----------------------------------------------------------------------
-def main(
-) -> int:
+def main() -> int:
     ...
 
 
@@ -181,7 +180,7 @@ if __name__ == "__main__":
 ```
 
 #### `build_parser`
-`build_parser` should wrap `wfsel.utils.argparse_utils.build_parser`. It should construct an `ArgumentParser` from `PROG`, `DESC`, and `usage = "%(prog)s [options]"`, pass it to `wfsel.utils.argparse_utils.build_parser` alongside the script’s positional and optional argument functions, and return the result.
+`build_parser` should wrap `wfsel.utils.argparse_utils.build_parser`. It should construct an `ArgumentParser` from `PROG`, `DESC`, and `usage="%(prog)s [options]"`, pass it to `wfsel.utils.argparse_utils.build_parser` alongside the script’s positional and optional argument functions, and return the result.
 
 `build_parser` should have the following docstring:
 
@@ -221,9 +220,9 @@ bool
 The first four lines of `main` should be:
 
 ```python
-args = build_parser().parse_args()
+arguments = build_parser().parse_args()
 
-if not arguments_are_valid(args):
+if not arguments_are_valid(arguments):
     return EXIT_FAILURE
 ```
 
@@ -241,27 +240,3 @@ int
     0 if program runs successfully, 1 otherwise
 """
 ```
-
-### Naming
-
-#### Suffixes
-Variable suffixes should be used for complex types or in such instances where the type of a variable cannot be inferred from context.
-
-> example
-> ```python
-> observations_ser        # pd.Series[float]          — type not clear from name alone
-> observations_ser_list   # list[pd.Series[float]]    — type not clear from name alone
-> years                   # list[int]                 — pluralisation is sufficient
-> ```
-
-The following suffixes are expected and should be used:
-
-| Suffix | Type                       |
-|:------ |:-------------------------- |
-| `df`   | `pandas.DataFrame`         |
-| `ser`  | `pandas.Series`            |
-| `gdf`  | `geopandas.GeoDataFrame`   |
-| `ds`   | `xarray.Dataset`           |
-| `da`   | `xarray.DataArray`         |
-| `ax`   | `matplotlib.Axes.Axes`     |
-| `fig`  | `matplotlib.Figure.Figure` |

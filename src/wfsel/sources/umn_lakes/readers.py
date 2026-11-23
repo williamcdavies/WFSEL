@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.sources.umn_lakes.readers.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.umn_lakes.readers.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -29,9 +29,7 @@ def read_umn_lakes_product_tsv(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            umn_lakes_product_tsv_path,
-            delimiter = "\t",
-        )
-
-    return df
+    return pd.read_csv(
+        umn_lakes_product_tsv_path,
+        delimiter="\t",
+    )

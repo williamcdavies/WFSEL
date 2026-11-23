@@ -1,30 +1,30 @@
 """
-Filename:   wfsel.utils.xarray_utils.py
-Author:     William Chuter-Davies
+Filename: wfsel.utils.xarray_utils.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
-import pandas   as pd
-import xarray   as xr
+import pandas as pd
+import xarray as xr
 
 # Local Application/Library Specific Imports
 from wfsel.geo.models import GeographicBoundingBox
 
 
 def build_geographic_bounding_box(
-    ds: xr.Dataset,
+    dataset: xr.Dataset,
     *,
-    lat_max:    float,
-    lat_min:    float,
-    lon_max:    float,
-    lon_min:    float,
+    lat_max: float,
+    lat_min: float,
+    lon_max: float,
+    lon_min: float,
 ) -> GeographicBoundingBox:
     """
     Build a geographic bounding box.
 
     Parameters
     ----------
-    ds : xr.Dataset
+    dataset : xr.Dataset
         The dataset
     lat_max : float
         The maximum latitude
@@ -41,54 +41,48 @@ def build_geographic_bounding_box(
         A geographic bounding box
     """
     nearest_lat_max = float(
-                        ds["lat"]
-                        .sel(
-                            lat     = lat_max,
-                            method  = "nearest",
-                        ),
-                    )
+        dataset["lat"].sel(
+            lat=lat_max,
+            method="nearest",
+        ),
+    )
     nearest_lat_min = float(
-                        ds["lat"]
-                        .sel(
-                            lat     = lat_min,
-                            method  = "nearest",
-                        ),
-                    )
+        dataset["lat"].sel(
+            lat=lat_min,
+            method="nearest",
+        ),
+    )
     nearest_lon_max = float(
-                        ds["lon"]
-                        .sel(
-                            lon     = lon_max,
-                            method  = "nearest",
-                        ),
-                    )
+        dataset["lon"].sel(
+            lon=lon_max,
+            method="nearest",
+        ),
+    )
     nearest_lon_min = float(
-                        ds["lon"]
-                        .sel(
-                            lon     = lon_min,
-                            method  = "nearest",
-                        ),
-                    )
+        dataset["lon"].sel(
+            lon=lon_min,
+            method="nearest",
+        ),
+    )
 
-    bbox    = GeographicBoundingBox(
-                lat_max = nearest_lat_max,
-                lat_min = nearest_lat_min,
-                lon_max = nearest_lon_max,
-                lon_min = nearest_lon_min,
-            )
-
-    return bbox
+    return GeographicBoundingBox(
+        lat_max=nearest_lat_max,
+        lat_min=nearest_lat_min,
+        lon_max=nearest_lon_max,
+        lon_min=nearest_lon_min,
+    )
 
 
 def clip_to_geographic_bounding_box(
-    ds:                         xr.Dataset,
-    geographic_bounding_box:    GeographicBoundingBox,
+    dataset: xr.Dataset,
+    geographic_bounding_box: GeographicBoundingBox,
 ) -> xr.Dataset:
     """
     Clip a dataset to a geographic bounding box.
 
     Parameters
     ----------
-    ds : xr.Dataset
+    dataset : xr.Dataset
         The dataset
     geographic_bounding_box : GeographicBoundingBox
         The geographic bounding box
@@ -98,29 +92,29 @@ def clip_to_geographic_bounding_box(
     xr.Dataset
         A dataset
     """
-    clipped_ds  = ds.sel(
-                    lat = slice(
-                        geographic_bounding_box.lat_min,
-                        geographic_bounding_box.lat_max,
-                    ),
-                    lon = slice(
-                        geographic_bounding_box.lon_min,
-                        geographic_bounding_box.lon_max,
-                    ),
-                )
+    clipped_dataset = dataset.sel(
+        lat=slice(
+            geographic_bounding_box.lat_min,
+            geographic_bounding_box.lat_max,
+        ),
+        lon=slice(
+            geographic_bounding_box.lon_min,
+            geographic_bounding_box.lon_max,
+        ),
+    )
 
-    return clipped_ds
+    return clipped_dataset
 
 
 def compute_spatial_mean(
-    da: xr.DataArray,
+    dataarray: xr.DataArray,
 ) -> float:
     """
     Compute the spatial mean of a dataarray.
 
     Parameters
     ----------
-    da : xr.DataArray
+    dataarray : xr.DataArray
         The dataarray
 
     Returns
@@ -129,22 +123,22 @@ def compute_spatial_mean(
         A spatial mean
     """
     spatial_mean = float(
-                    da
-                    .mean(
-                        [
-                            "lat",
-                            "lon",
-                            "time",
-                        ],
-                    )
-                    .item(),
-                )
+        dataarray
+        .mean(
+            [
+                "lat",
+                "lon",
+                "time",
+            ],
+        )
+        .item(),
+    )
 
     return spatial_mean
 
 
 def compute_spatial_coverage(
-    numerator_mask:   xr.DataArray,
+    numerator_mask: xr.DataArray,
     denominator_mask: xr.DataArray,
 ) -> float:
     """
@@ -179,23 +173,12 @@ def compute_spatial_coverage(
 
         raise TypeError(message)
 
-    numerator_sum   = int(
-                        numerator_mask
-                        .sum()
-                        .item(),
-                    )
-    denominator_sum = int(
-                        denominator_mask
-                        .sum()
-                        .item(),
-                    )
+    numerator_sum = int(numerator_mask.sum().item())
+    denominator_sum = int(denominator_mask.sum().item())
 
     if denominator_sum == 0:
         spatial_coverage = float("nan")
     else:
-        spatial_coverage    = (
-                                numerator_sum /
-                                denominator_sum
-                            )
+        spatial_coverage = numerator_sum / denominator_sum
 
     return spatial_coverage

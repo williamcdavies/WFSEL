@@ -1,117 +1,123 @@
 """
-Filename:   wfsel.plot.plotters.py
-Author:     William Chuter-Davies
+Filename: wfsel.plot.plotters.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
 from typing import Any
 
 # Related Third-party Imports
-import matplotlib.colors    as mcolors
-import matplotlib.pyplot    as plt
-import pandas               as pd
-
-from matplotlib         import cm
-from matplotlib.axes    import Axes
+import matplotlib.colors as mcolors
+import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib import cm
+from matplotlib.axes import Axes
 
 # Local Application/Library Specific Imports
-from wfsel.plot.computers import compute_kde
+from wfsel.plot.computers import compute_gaussian_kde
 
 
-def plot_kde_2d(
-    ax: Axes,
+def plot_gaussian_kde_2d(
+    axes: Axes,
     *,
-    ser: pd.Series,
+    series: pd.Series,
     **kwargs: Any,
 ) -> None:
     """
-    Plot a KDE onto a 2D axes.
+    Plot a gaussian KDE onto axes.
 
     Parameters
     ----------
-    ax : Axes
+    axes : Axes
         The axes
-    ser : pd.Series[float]
+    series : pd.Series[float]
         The series
+    **kwargs : Any
+        Additional keyword arguments passed to axes.plot
     """
-    x_values, y_values = compute_kde(ser)
+    x_values, y_values = compute_gaussian_kde(series)
 
-    ax.plot(
+    axes.plot(
         x_values,
         y_values,
         **kwargs,
     )
 
 
-def plot_kde_3d(
-    ax: Axes,
+def plot_gaussian_kde_3d(
+    axes: Axes,
     *,
-    ser:        pd.Series,
-    z_value:    int,
+    series: pd.Series,
+    z_values: pd.Series[float],
     **kwargs: Any,
 ) -> None:
     """
-    Plot a KDE onto a 3D axes.
+    Plot a gaussian KDE onto axes.
 
     Parameters
     ----------
-    ax : Axes
+    axes : Axes
         The axes
-    ser : pd.Series[float]
+    series : pd.Series[float]
         The series
-    z_value : int
-        The z-value
+    z_values : pd.Series[float]
+        The z-values
+    **kwargs : Any
+        Additional keyword arguments passed to axes.plot
     """
-    x_values, y_values = compute_kde(ser)
+    x_values, y_values = compute_gaussian_kde(series)
 
-    ax.plot(
+    axes.plot(
         x_values,
         y_values,
-        zs      = z_value,
-        zdir    = "y",
+        zs=z_values,
+        zdir="y",
         **kwargs,
     )
 
 
 def plot_colorbar(
-    ax: Axes,
+    axes: Axes,
     *,
-    cmap:   mcolors.Colormap,
-    vmin:   int,
-    vmax:   int,
+    colour_map: mcolors.Colormap,
+    value_min: int,
+    value_max: int,
     **kwargs: Any,
 ) -> None:
     """
-    Plot a colorbar onto an axes.
+    Plot a colorbar onto axes.
 
     Parameters
     ----------
-    ax : Axes
+    axes : Axes
         The axes
-    cmap : mcolors.Colormap
-        The colormap
-    vmin : int
+    colour_map : mcolors.Colormap
+        The colour map
+    value_min : int
         The value minimum
-    vmax : int
+    value_max : int
         The value maximum
+    **kwargs : Any
+        Additional keyword arguments passed to plt.colorbar
     """
-    norm    = mcolors.Normalize(
-                vmin    = vmin,
-                vmax    = vmax,
-            )
-
+    colour_normalisation = mcolors.Normalize(
+        vmin=value_min,
+        vmax=value_max,
+    )
     scalar_mappable = cm.ScalarMappable(
-                        cmap    = cmap,
-                        norm    = norm,
-                    )
+        cmap=colour_map,
+        norm=colour_normalisation,
+    )
+
+    ticks = range(
+        value_min,
+        value_max + 1,
+        value_max - 1,
+    )
 
     plt.colorbar(
         scalar_mappable,
-        ax      = ax,
-        ticks   = range(
-                    vmin,
-                    vmax + 1,
-                    vmax - 1,
-                ),
+        ax=axes,
+        ticks=ticks,
         **kwargs,
     )

@@ -1,14 +1,14 @@
 """
-Filename:   wfsel.sources.esa_lakes.melters.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.esa_lakes.melters.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
 import pandas as pd
 
 
-def melt_esa_lakes_counts_of_distinct_start_days_by_year_df(
-    esa_lakes_counts_of_distinct_start_days_by_year_df: pd.DataFrame,
+def melt_esa_lakes_counts_of_distinct_start_days_by_year_dataframe(
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe: pd.DataFrame,
 ) -> pd.DataFrame:
     """
     Unpivot an ESA Lakes counts of distinct start days by year dataframe
@@ -16,7 +16,7 @@ def melt_esa_lakes_counts_of_distinct_start_days_by_year_df(
 
     Parameters
     ----------
-    esa_lakes_counts_of_distinct_start_days_by_year_df : pd.DataFrame
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe : pd.DataFrame
         The ESA Lakes counts of distinct start days by year dataframe
 
     Returns
@@ -25,15 +25,13 @@ def melt_esa_lakes_counts_of_distinct_start_days_by_year_df(
         An unpivoted ESA Lakes counts of distinct start days by year
         dataframe
     """
-    df  = (
-            esa_lakes_counts_of_distinct_start_days_by_year_df
-            .rename(columns = int)
-            .melt(
-                var_name        = "year",
-                value_name      = "count_of_distinct_start_days",
-                ignore_index    = False,
-            )
-            .reset_index()
+    return (
+        esa_lakes_counts_of_distinct_start_days_by_year_dataframe
+        .rename(columns=int)
+        .melt(
+            var_name="year",
+            value_name="count_of_distinct_start_days",
+            ignore_index=False,
         )
-
-    return df
+        .reset_index()
+    )

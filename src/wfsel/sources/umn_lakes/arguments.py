@@ -1,11 +1,11 @@
 """
-Filename:   wfsel.sources.umn_lakes.arguments.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.umn_lakes.arguments.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
-from argparse   import ArgumentParser
-from pathlib    import Path
+from argparse import ArgumentParser
+from pathlib import Path
 
 
 def add_argument_umn_lakes_id(
@@ -21,9 +21,7 @@ def add_argument_umn_lakes_id(
     """
     parser.add_argument(
         "umn_lakes_id",
-        type    = str,
-        metavar = "INT",
-        help    = "umn_lakes_id",
+        type=str,
     )
 
 
@@ -40,17 +38,15 @@ def add_argument_umn_lakes_product_tsv_path(
     """
     parser.add_argument(
         "umn_lakes_product_tsv_path",
-        type    = Path,
-        metavar = "PATH",
-        help    = "umn_lakes_product_tsv_path",
+        type=Path,
     )
 
 
-def add_argument_umn_lakes_product_dir_path(
+def add_argument_umn_lakes_product_directory_path(
     parser: ArgumentParser,
 ) -> None:
     """
-    Add a "umn_lakes_product_dir_path" argument to a parser.
+    Add a "umn_lakes_product_directory_path" argument to a parser.
 
     Parameters
     ----------
@@ -58,8 +54,6 @@ def add_argument_umn_lakes_product_dir_path(
         The parser
     """
     parser.add_argument(
-        "umn_lakes_product_dir_path",
-        type    = Path,
-        metavar = "PATH",
-        help    = "umn_lakes_product_dir_path",
+        "umn_lakes_product_directory_path",
+        type=Path,
     )

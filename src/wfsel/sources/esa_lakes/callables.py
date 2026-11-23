@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.sources.esa_lakes.callables.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.esa_lakes.callables.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -10,25 +10,25 @@ from collections.abc import Callable
 import pandas as pd
 
 # Local Application/Library Specific Imports
-from wfsel.literals                 import (
-                                        Direction,
-                                        Edge,
-                                    )
 from wfsel.sources.esa_lakes.models import Season
+from wfsel.types import (
+    Direction,
+    Edge,
+)
 
 
 def apply_season_function(
-    observations_ser:   pd.Series[float],
-    season_fn:          Callable[[], tuple[int, int] | None],
+    observations_series: pd.Series[float],
+    season_function: Callable[[], tuple[int, int] | None],
 ) -> Season | None:
     """
     Construct a season with a season function.
 
     Parameters
     ----------
-    observations_ser : pd.Series[float]
+    observations_series : pd.Series[float]
         The observations series
-    season_fn : Callable[[], tuple[int, int]  |  None]
+    season_function : Callable[[], tuple[int, int]  |  None]
         The season function
 
     Returns
@@ -36,84 +36,79 @@ def apply_season_function(
     Season | None
         A season, or None if the season function fails
     """
-    result = season_fn()
+    season_function_result = season_function()
 
-    if result is None:
+    if season_function_result is None:
         return None
 
-    first, last = result
+    first, last = season_function_result
 
-    season  = Season(
-                observations_ser    = observations_ser,
-                first               = first,
-                last                = last,
-            )
-
-    return season
+    return Season(
+        observations_series=observations_series,
+        first=first,
+        last=last,
+    )
 
 
 def season_function_sliding_window(
-    distinct_labels_ser: pd.Series[int],
+    distinct_labels_series: pd.Series[int],
     *,
-    width:      int,
-    trigger:    int,
-    edge:       Edge,
+    window_width: int,
+    window_trigger: int,
+    window_edge: Edge,
 ) -> tuple[int, int] | None:
     """
     Season function: sliding window.
 
     Parameters
     ----------
-    distinct_labels_ser : pd.Series[int]
+    distinct_labels_series : pd.Series[int]
         The distinct labels series
-    width : int
-        The width
-    trigger : int
-        The trigger
-    edge : Edge
-        The edge
+    window_width : int
+        The window width
+    window_trigger : int
+        The window trigger
+    window_edge : Edge
+        The window edge
 
     Returns
     -------
     tuple[int, int] | None
         A (first, last) pair, or None if no valid pair was found
     """
+
     def _compute_extent(
         direction: Direction,
     ) -> int | None:
         indices = range(
-                    trigger - 1,
-                    len(distinct_labels_ser),
-                )
+            window_trigger - 1,
+            len(distinct_labels_series),
+        )
 
         if direction == "reverse":
             indices = reversed(indices)
 
         for i in indices:
-            left    = distinct_labels_ser.iloc[i - (trigger - 1)]
-            right   = distinct_labels_ser.iloc[i]
+            left = distinct_labels_series.iloc[i - (window_trigger - 1)]
+            right = distinct_labels_series.iloc[i]
 
-            if right - left < width:
-                match edge:
+            if right - left < window_width:
+                match window_edge:
                     case "left":
                         return left
                     case "right":
                         return right
                     case _:
-                        message = f'expected edge to be in ["left", "right"]: got {edge}'
+                        message = f'expected edge to be in ["left", "right"]: got {window_edge}'
 
                         raise ValueError(message)
 
         return None
 
+    first = _compute_extent("forward")
+    last = _compute_extent("reverse")
 
-    first   = _compute_extent("forward")
-    last    = _compute_extent("reverse")
-
-    if (
-            first is None
-        or  last is None
-    ):
+    if first is None or last is None:
         return None
 
     return first, last
@@ -122,8 +117,8 @@ def season_function_sliding_window(
 def season_function_interest(
     season: Season,
     *,
-    lookback:   int,
-    lookahead:  int,
+    lookback: int,
+    lookahead: int,
 ) -> tuple[int, int] | None:
     """
     Season function: interest.
@@ -142,12 +137,12 @@ def season_function_interest(
     tuple[int, int] | None
         A (first, last) pair, or None if no valid pair was found
     """
-    first   = season.first - lookback
-    last    = season.first + lookahead
+    first = season.first - lookback
+    last = season.first + lookahead
 
     if (
-            first < season.observations_ser.index[0]
-        or  last > season.observations_ser.index[-1]
+        first < season.observations_series.index[0]
+        or last > season.observations_series.index[-1]
     ):
         return None
 

@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.math.computers.py
-Author:     William Chuter-Davies
+Filename: wfsel.math.computers.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
@@ -8,7 +8,7 @@ import pandas as pd
 
 
 def compute_quantiles(
-    ser:    pd.Series[float],
+    series: pd.Series[float],
     levels: list[float],
 ) -> list[float]:
     """
@@ -16,7 +16,7 @@ def compute_quantiles(
 
     Parameters
     ----------
-    ser : pd.Series[float]
+    series : pd.Series[float]
         The series
     levels : list[float]
         The list of levels
@@ -26,10 +26,8 @@ def compute_quantiles(
     list[float]
         A list of quantiles
     """
-    quantiles   = [
-                    float(ser.quantile(level))
-                    for level
-                    in levels
-                ]
-
-    return quantiles
+    return [
+        float(series.quantile(level))
+        for level
+        in levels
+    ]

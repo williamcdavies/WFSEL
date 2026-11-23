@@ -1,11 +1,11 @@
 """
-Filename:   wfsel.arguments.py
-Author:     William Chuter-Davies
+Filename: wfsel.arguments.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
-from argparse   import ArgumentParser
-from pathlib    import Path
+from argparse import ArgumentParser
+from pathlib import Path
 
 
 def add_argument_force(
@@ -20,8 +20,9 @@ def add_argument_force(
         The parser
     """
     parser.add_argument(
-        "-f", "--force",
-        action = "store_true",
+        "-f",
+        "--force",
+        action="store_true",
     )
 
 
@@ -37,8 +38,9 @@ def add_argument_verbose(
         The parser
     """
     parser.add_argument(
-        "-v", "--verbose",
-        action = "store_true",
+        "-v",
+        "--verbose",
+        action="store_true",
     )
 
 
@@ -46,7 +48,7 @@ def add_argument_output(
     parser: ArgumentParser,
 ) -> None:
     """
-    Add a "output" argument to a parser.
+    Add an "output" argument to a parser.
 
     Parameters
     ----------
@@ -54,8 +56,8 @@ def add_argument_output(
         The parser
     """
     parser.add_argument(
-        "-o", "--output",
-        type        = Path,
-        required    = True,
-        metavar     = "PATH",
+        "-o",
+        "--output",
+        type=Path,
+        required=True,
     )

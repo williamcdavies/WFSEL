@@ -1,12 +1,28 @@
 """
-Filename:   wfsel.plot.literals.py
-Author:     William Chuter-Davies
+Filename: wfsel.plot.literals.py
+Author: William Chuter-Davies
 """
 
-FONTSIZE_TITLE      = 12
+MATPLOTLIB_DEFAULT_PADDING = 1.08
+MATPLOTLIB_DEFAULT_FIGURE_WIDTH = 6.4
+MATPLOTLIB_DEFAULT_FIGURE_HEIGHT = 4.8
+
+FONTSIZE_TITLE = 12
 FONTSIZE_AXIS_LABEL = 10
 FONTSIZE_TICK_LABEL = 8
 
-GREY_LIGHT  = (0.75, 0.75, 0.75, 1.00)
+GREY_LIGHT = (0.75, 0.75, 0.75, 1.00)
 GREY_MEDIUM = (0.50, 0.50, 0.50, 1.00)
-GREY_DARK   = (0.25, 0.25, 0.25, 1.00)
+GREY_DARK = (0.25, 0.25, 0.25, 1.00)
+
+RED_LIGHT = (0.75, 0.00, 0.00, 1.00)
+RED_MEDIUM = (0.50, 0.00, 0.00, 1.00)
+RED_DARK = (0.25, 0.00, 0.00, 1.00)
+
+GREEN_LIGHT = (0.00, 0.75, 0.00, 1.00)
+GREEN_MEDIUM = (0.00, 0.50, 0.00, 1.00)
+GREEN_DARK = (0.00, 0.25, 0.00, 1.00)
+
+BLUE_LIGHT = (0.00, 0.00, 0.75, 1.00)
+BLUE_MEDIUM = (0.00, 0.00, 0.50, 1.00)
+BLUE_DARK = (0.00, 0.00, 0.25, 1.00)

@@ -1,12 +1,11 @@
 """
-Filename:   wfsel.sources.esa_lakes.queries.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.esa_lakes.queries.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
 import pandas as pd
 import psycopg
-
 from psycopg import sql
 
 ESA_LAKES_DISTINCT_START_DAYS_QUERY = sql.SQL("""
@@ -26,9 +25,9 @@ ORDER BY s.start_day
 
 
 def query_esa_lakes_distinct_start_days(
-    esa_lakes_id:   int,
-    year:           int,
-    connection:     psycopg.Connection,
+    esa_lakes_id: int,
+    year: int,
+    connection: psycopg.Connection,
 ) -> pd.Series[int]:
     """
     Query the distinct start days of a lake by its id and a year.
@@ -45,11 +44,11 @@ def query_esa_lakes_distinct_start_days(
     Returns
     -------
     pd.Series[int]
-        A distinct labels series
+        A distinct start days series
     """
-    query   = ESA_LAKES_DISTINCT_START_DAYS_QUERY.format(
-                table = sql.Identifier(f"hms_smokes{year}"),
-            )
+    query = ESA_LAKES_DISTINCT_START_DAYS_QUERY.format(
+        table=sql.Identifier(f"hms_smokes{year}"),
+    )
 
     with connection.cursor() as cursor:
         cursor.execute(
@@ -59,13 +58,12 @@ def query_esa_lakes_distinct_start_days(
             },
         )
 
-        records                 = cursor.fetchall()
-        days                    = [
-                                    day
-                                    for
-                                    (day,)
-                                    in records
-                                ]
-        distinct_start_days_ser = pd.Series(days)
+        records = cursor.fetchall()
+        days = [
+            day
+            for
+            (day,)
+            in records
+        ]
 
-    return distinct_start_days_ser
+    return pd.Series(days)

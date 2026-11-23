@@ -1,12 +1,11 @@
 """
-Filename:   wfsel.sources.umn_lakes.queries.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.umn_lakes.queries.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
 import pandas as pd
 import psycopg
-
 from psycopg import sql
 
 UMN_LAKES_DISTINCT_START_DAYS_QUERY = sql.SQL("""
@@ -29,9 +28,9 @@ ORDER BY s.start_day
 
 
 def query_umn_lakes_distinct_start_days(
-    umn_lakes_id:   str,
-    year:           int,
-    connection:     psycopg.Connection,
+    umn_lakes_id: str,
+    year: int,
+    connection: psycopg.Connection,
 ) -> pd.Series[int]:
     """
     Query the distinct start days of a lake by its id and a year.
@@ -48,10 +47,10 @@ def query_umn_lakes_distinct_start_days(
     Returns
     -------
     pd.Series[int]
-        A distinct labels series
+        A distinct start days series
     """
     query = UMN_LAKES_DISTINCT_START_DAYS_QUERY.format(
-        table = sql.Identifier(f"hms_smokes{year}"),
+        table=sql.Identifier(f"hms_smokes{year}"),
     )
 
     with connection.cursor() as cursor:
@@ -63,13 +62,10 @@ def query_umn_lakes_distinct_start_days(
         )
 
         records = cursor.fetchall()
-        days    = [
-                    day
-                    for
-                    (day,)
-                    in records
-                ]
+        days = [
+            day
+            for
+            (day,) in records
+        ]
 
-        distinct_start_days_ser = pd.Series(days)
-
-    return distinct_start_days_ser
+    return pd.Series(days)

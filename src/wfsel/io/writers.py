@@ -1,15 +1,14 @@
 """
-Filename:   wfsel.io.writers.py
-Author:     William Chuter-Davies
+Filename: wfsel.io.writers.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
-from pathlib    import Path
-from typing     import TextIO
+from pathlib import Path
+from typing import TextIO
 
 # Related Third-party Imports
 import pandas as pd
-
 from matplotlib.figure import Figure
 
 # Local Application/Library Specific Imports
@@ -17,7 +16,7 @@ from wfsel.io.models import CompletedProcessLog
 
 
 def to_csv(
-    df: pd.DataFrame,
+    dataframe: pd.DataFrame,
     *,
     output_file_path: Path,
 ) -> None:
@@ -26,16 +25,16 @@ def to_csv(
 
     Parameters
     ----------
-    df : pd.DataFrame
+    dataframe : pd.DataFrame
         The dataframe
     output_file_path : Path
         The output file path
     """
-    df.to_csv(output_file_path)
+    dataframe.to_csv(output_file_path)
 
 
 def to_svg(
-    fig: Figure,
+    figure: Figure,
     *,
     output_file_path: Path,
 ) -> None:
@@ -44,20 +43,20 @@ def to_svg(
 
     Parameters
     ----------
-    fig : Figure
+    figure : Figure
         The figure
     output_file_path : Path
         The output file path
     """
-    fig.savefig(
+    figure.savefig(
         output_file_path,
-        format      = "svg",
-        bbox_inches = "tight",
+        format="svg",
+        bbox_inches="tight",
     )
 
 
 def to_png(
-    fig: Figure,
+    figure: Figure,
     *,
     output_file_path: Path,
 ) -> None:
@@ -66,15 +65,15 @@ def to_png(
 
     Parameters
     ----------
-    fig : Figure
+    figure : Figure
         The figure
     output_file_path : Path
         The output file path
     """
-    fig.savefig(
+    figure.savefig(
         output_file_path,
-        format      = "png",
-        bbox_inches = "tight",
+        format="png",
+        bbox_inches="tight",
     )
 
 

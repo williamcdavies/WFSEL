@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.sources.hydro_lakes.arguments.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.hydro_lakes.arguments.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -20,7 +20,5 @@ def add_argument_hylak_field(
     """
     parser.add_argument(
         "hylak_field",
-        type    = str,
-        metavar = "FIELD",
-        help    = "hylak_field",
+        type=str,
     )

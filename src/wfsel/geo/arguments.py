@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.geo.arguments.py
-Author:     William Chuter-Davies
+Filename: wfsel.geo.arguments.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -19,9 +19,9 @@ def add_argument_stusps(
         The parser
     """
     parser.add_argument(
-        "-s", "--stusps",
-        type        = str,
-        required    = True,
-        metavar     = "STATE",
-        nargs       = "+",
+        "-s",
+        "--stusps",
+        nargs="+",
+        type=str,
+        required=True,
     )

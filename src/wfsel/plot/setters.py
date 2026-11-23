@@ -1,59 +1,37 @@
 """
-Filename:   wfsel.plot.setters.py
-Author:     William Chuter-Davies
+Filename: wfsel.plot.setters.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
 import geopandas as gpd
-
 from matplotlib.axes import Axes
 
 
-def set_ax_xlim_to_gdf_total_bounds(
-    ax:         Axes,
-    gdf:        gpd.GeoDataFrame,
-    padding:    float = 1,
+def set_axes_limits_to_geodataframe_total_bounds(
+    axes: Axes,
+    geodataframe: gpd.GeoDataFrame,
+    padding: float = 1,
 ) -> None:
     """
-    Set xlim to the bounds of a geodataframe.
+    Set the axis limits to the total bounds of a geodataframe.
 
     Parameters
     ----------
-    ax : Axes
+    axes : Axes
         The axes
-    gdf : gpd.GeoDataFrame
+    geodataframe : gpd.GeoDataFrame
         The geodataframe
     padding : float
         The padding
     """
-    minx, _, maxx, _ = gdf.total_bounds
+    min_x, min_y, max_x, max_y = geodataframe.total_bounds
 
-    ax.set_xlim(
-        minx - padding,
-        maxx + padding,
+    axes.set_xlim(
+        min_x - padding,
+        max_x + padding,
     )
-
-
-def set_ax_ylim_to_gdf_total_bounds(
-    ax:         Axes,
-    gdf:        gpd.GeoDataFrame,
-    padding:    float = 1,
-) -> None:
-    """
-    Set ylim to the bounds of a geodataframe.
-
-    Parameters
-    ----------
-    ax : Axes
-        The axes
-    gdf : gpd.GeoDataFrame
-        The geodataframe
-    padding : float
-        The padding
-    """
-    _, miny, _, maxy = gdf.total_bounds
-
-    ax.set_ylim(
-        miny - padding,
-        maxy + padding,
+    axes.set_ylim(
+        min_y - padding,
+        max_y + padding,
     )

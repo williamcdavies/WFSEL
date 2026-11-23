@@ -1,23 +1,23 @@
 """
-Filename:   wfsel.plot.computers.py
-Author:     William Chuter-Davies
+Filename: wfsel.plot.computers.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
+import numpy as np
 import pandas as pd
-
 from scipy.stats import gaussian_kde
 
 
-def compute_kde(
-    ser: pd.Series[float],
+def compute_gaussian_kde(
+    series: pd.Series[float],
 ) -> tuple[pd.Series[float], pd.Series[float]]:
     """
-    Compute a KDE.
+    Compute a gaussian KDE.
 
     Parameters
     ----------
-    ser : pd.Series[float]
+    series : pd.Series[float]
         The series
 
     Returns
@@ -25,9 +25,19 @@ def compute_kde(
     tuple[pd.Series[float], pd.Series[float]]
         A tuple of x- and y-values
     """
-    ser_nonan   = ser.dropna()
-    kde         = gaussian_kde(ser_nonan)
-    x_values    = ser_nonan.sort_values()
-    y_values    = pd.Series(kde(x_values))
+    series_cleaned = series.dropna()
+    series_cleaned_min = series_cleaned.min()
+    series_cleaned_max = series_cleaned.max()
+
+    fit = gaussian_kde(series_cleaned)
+
+    x_values_raw = np.linspace(
+        series_cleaned_min,
+        series_cleaned_max,
+    )
+    y_values_raw = fit(x_values_raw)
+
+    x_values = pd.Series(x_values_raw)
+    y_values = pd.Series(y_values_raw)
 
     return x_values, y_values

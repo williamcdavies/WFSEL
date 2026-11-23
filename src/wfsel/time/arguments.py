@@ -1,11 +1,11 @@
 """
-Filename:   wfsel.time.arguments.py
-Author:     William Chuter-Davies
+Filename: wfsel.time.arguments.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
-from argparse   import ArgumentParser
-from datetime   import date
+from argparse import ArgumentParser
+from datetime import date
 
 
 def add_argument_date(
@@ -21,7 +21,5 @@ def add_argument_date(
     """
     parser.add_argument(
         "date",
-        type    = date.fromisoformat,
-        metavar = "YYYY-MM-DD",
-        help    = "date",
+        type=date.fromisoformat,
     )

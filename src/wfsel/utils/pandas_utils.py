@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.utils.pandas_utils.py
-Author:     William Chuter-Davies
+Filename: wfsel.utils.pandas_utils.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -10,17 +10,17 @@ from typing import Any
 import pandas as pd
 
 
-def build_mask_from_index_ser(
-    index_ser:  pd.Series[int],
-    start:      int,
-    stop:       int,
+def build_mask_from_index_series(
+    index_series: pd.Series[int],
+    start: int,
+    stop: int,
 ) -> pd.Series[int]:
     """
     Build a mask from a series of indices.
 
     Parameters
     ----------
-    index_ser : pd.Series[int]
+    index_series : pd.Series[int]
         The index series
     start : int
         The start of the range index, inclusive
@@ -32,30 +32,31 @@ def build_mask_from_index_ser(
     pd.Series[int]
         A mask series
     """
-    mask    = pd.Series(
-                0,
-                pd.RangeIndex(
-                    start,
-                    stop,
-                ),
-            )
+    indices = pd.RangeIndex(
+        start,
+        stop
+    )
+    mask = pd.Series(
+        0,
+        indices
+    )
 
-    mask.loc[index_ser] = 1
+    mask.loc[index_series] = 1
 
     return mask
 
 
-def filter_df_by_index(
-    df:             pd.DataFrame,
-    index_name:     str,
-    index_values:   list[Any],
+def filter_dataframe_by_index(
+    dataframe: pd.DataFrame,
+    index_name: str,
+    index_values: list[Any],
 ) -> pd.DataFrame:
     """
     Filter a dataframe by a list of index values.
 
     Parameters
     ----------
-    df : pd.DataFrame
+    dataframe : pd.DataFrame
         The dataframe
     index_name : str
         The index name
@@ -67,26 +68,24 @@ def filter_df_by_index(
     pd.DataFrame
         A dataframe
     """
-    filtered_df = df[df.index.get_level_values(index_name).isin(index_values)]
-
-    return filtered_df
+    return dataframe[dataframe.index.get_level_values(index_name).isin(index_values)]
 
 
-def filter_df_by_values(
-    df:             pd.DataFrame,
-    column_name:    str,
-    column_values:  list[Any],
+def filter_dataframe_by_values(
+    dataframe: pd.DataFrame,
+    column_name: str,
+    column_values: list[Any],
 ) -> pd.DataFrame:
     """
     Filter a dataframe by a list of column values.
 
     Parameters
     ----------
-    df : pd.DataFrame
+    dataframe : pd.DataFrame
         The dataframe
     column_name : str
         The column name
-    values : list[Any]
+    column_values : list[Any]
         The list of column values
 
     Returns
@@ -94,6 +93,4 @@ def filter_df_by_values(
     pd.DataFrame
         A dataframe
     """
-    filtered_df = df[df[column_name].isin(column_values)]
-
-    return filtered_df
+    return dataframe[dataframe[column_name].isin(column_values)]

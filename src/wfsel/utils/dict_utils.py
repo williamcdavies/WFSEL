@@ -1,28 +1,32 @@
 """
-Filename:   wfsel.utils.dict_utils.py
-Author:     William Chuter-Davies
+Filename: wfsel.utils.dict_utils.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
 from typing import Any
 
 
-def keys_are_similar(
+def keys_are_same(
     *dicts: dict[Any, Any],
 ) -> bool:
     """
     Validate the key set similarity of dictionaries.
+
+    Parameters
+    ----------
+    *dicts : dict[Any, Any]
+        The dictionaries
 
     Returns
     -------
     bool
         True if all keys sets are similar, False otherwise
     """
-    frozensets  = [
-                    frozenset(d.keys())
-                    for d
-                    in dicts
-                ]
-    boolean     = len(set(frozensets)) == 1
+    frozensets = [
+        frozenset(d.keys())
+        for d
+        in dicts
+    ]
 
-    return boolean
+    return len(set(frozensets)) == 1

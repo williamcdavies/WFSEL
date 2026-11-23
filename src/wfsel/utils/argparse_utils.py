@@ -1,19 +1,18 @@
 """
-Filename:   wfsel.utils.argparse_utils.py
-Author:     William Chuter-Davies
+Filename: wfsel.utils.argparse_utils.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
 import logging
-
-from argparse           import (
-                            _SubParsersAction,
-                            ArgumentParser,
-                            Namespace,
-                        )
-from collections.abc    import Callable
-from pathlib            import Path
-from typing             import Any
+from argparse import (
+    ArgumentParser,
+    Namespace,
+    _SubParsersAction,
+)
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -21,8 +20,8 @@ logger = logging.getLogger(__name__)
 def build_parser(
     parser: ArgumentParser,
     *,
-    positional_arguments:   list[Callable[[ArgumentParser], None]] | None = None,
-    optional_arguments:     list[Callable[[ArgumentParser], None]] | None = None,
+    positional_arguments: list[Callable[[ArgumentParser], None]] | None = None,
+    optional_arguments: list[Callable[[ArgumentParser], None]] | None = None,
 ) -> ArgumentParser:
     """
     Build a parser.
@@ -41,11 +40,11 @@ def build_parser(
     ArgumentParser
         A parser
     """
-    for f in (
+    for add_argument_function in (
         *(positional_arguments or []),  # if None, unpack empty list
-        *(optional_arguments   or []),  # if None, unpack empty list
+        *(optional_arguments or []),  # if None, unpack empty list
     ):
-        f(parser)
+        add_argument_function(parser)
 
     return parser
 
@@ -53,9 +52,9 @@ def build_parser(
 def build_subparser(
     action: _SubParsersAction,
     *,
-    name:                   str,
-    positional_arguments:   list[Callable[[ArgumentParser], None]] | None = None,
-    optional_arguments:     list[Callable[[ArgumentParser], None]] | None = None,
+    name: str,
+    positional_arguments: list[Callable[[ArgumentParser], None]] | None = None,
+    optional_arguments: list[Callable[[ArgumentParser], None]] | None = None,
 ) -> ArgumentParser:
     """
     Build a subparser.
@@ -78,17 +77,17 @@ def build_subparser(
     """
     subparser = action.add_parser(name)
 
-    for f in (
+    for add_argument_function in (
         *(positional_arguments or []),  # if None, unpack empty list
-        *(optional_arguments   or []),  # if None, unpack empty list
+        *(optional_arguments or []),  # if None, unpack empty list
     ):
-        f(subparser)
+        add_argument_function(subparser)
 
     return subparser
 
 
 def arguments_are_valid(
-    arguments:                  Namespace,
+    arguments: Namespace,
     argument_name_to_validator: dict[str, Callable[[str, Any], bool]],
 ) -> bool:
     """
@@ -110,10 +109,10 @@ def arguments_are_valid(
         argument_name,
         validator,
     ) in argument_name_to_validator.items():
-        argument_value  = getattr(
-                            arguments,
-                            argument_name,
-                        )
+        argument_value = getattr(
+            arguments,
+            argument_name,
+        )
 
         if not validator(
             argument_name,
@@ -125,7 +124,7 @@ def arguments_are_valid(
 
 
 def argument_is_dir(
-    argument_name:  str,
+    argument_name: str,
     argument_value: Path,
 ) -> bool:
     """
@@ -144,7 +143,11 @@ def argument_is_dir(
         True if argument is a directory, False otherwise
     """
     if not argument_value.is_dir():
-        logger.error("argument %s: expected a directory: got %s", argument_name, argument_value)
+        logger.error(
+            "argument %s: expected a directory: got %s",
+            argument_name,
+            argument_value,
+        )
 
         return False
 
@@ -152,7 +155,7 @@ def argument_is_dir(
 
 
 def argument_is_file(
-    argument_name:  str,
+    argument_name: str,
     argument_value: Path,
 ) -> bool:
     """
@@ -171,7 +174,11 @@ def argument_is_file(
         True if argument is a file, False otherwise
     """
     if not argument_value.is_file():
-        logger.error("argument %s: expected a file: got %s", argument_name, argument_value)
+        logger.error(
+            "argument %s: expected a file: got %s",
+            argument_name,
+            argument_value,
+        )
 
         return False
 

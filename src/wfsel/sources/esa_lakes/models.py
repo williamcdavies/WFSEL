@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.sources.esa_lakes.models.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.esa_lakes.models.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -10,23 +10,22 @@ from dataclasses import dataclass
 import pandas as pd
 
 
-@dataclass(kw_only = True)
+@dataclass(kw_only=True)
 class ESALakesVariable:
     """Encapsulate an ESA Lakes variable."""
 
-    var_id:     str
-    long_name:  str
-    units:      str
+    var_id: str
+    long_name: str
+    units: str
 
 
-@dataclass(kw_only = True)
+@dataclass(kw_only=True)
 class Season:
     """Encapsulate a lake observation season."""
 
-    observations_ser:   pd.Series[float]
-    first:              int
-    last:               int
-
+    observations_series: pd.Series[float]
+    first: int
+    last: int
 
     def __post_init__(
         self,
@@ -46,24 +45,24 @@ class Season:
         ValueError
             If first is greater than last
         """
-        actual      = self.observations_ser.index
-        expected    = pd.RangeIndex(
-                        1,
-                        len(self.observations_ser) + 1,
-                    )
+        actual = self.observations_series.index
+        expected = pd.RangeIndex(
+            1,
+            len(self.observations_series) + 1
+        )
 
         if not actual.equals(expected):
-            message = f"expected index to be [1, {len(self.observations_ser)}]: got {actual.tolist()}"
+            message = f"expected index to be [1, {len(self.observations_series)}]: got {actual.tolist()}"
 
             raise ValueError(message)
 
         if self.first not in actual:
-            message = f"expected first ({self.first}) to be in [1, {len(self.observations_ser)}]"
+            message = f"expected first ({self.first}) to be in [1, {len(self.observations_series)}]"
 
             raise ValueError(message)
 
         if self.last not in actual:
-            message = f"expected last ({self.last}) to be in [1, {len(self.observations_ser)}]"
+            message = f"expected last ({self.last}) to be in [1, {len(self.observations_series)}]"
 
             raise ValueError(message)
 
@@ -74,10 +73,9 @@ class Season:
 
 
 ESA_LAKES_VARIABLES = {
-                        "lake_surface_water_temperature":
-                        ESALakesVariable(
-                            var_id      = "lake_surface_water_temperature",
-                            long_name   = "Lake Surface Skin Temperature",
-                            units       = "K",
-                        ),
-                    }
+    "lake_surface_water_temperature": ESALakesVariable(
+        var_id="lake_surface_water_temperature",
+        long_name="Lake Surface Skin Temperature",
+        units="K",
+    ),
+}

@@ -1,28 +1,28 @@
 """
-Filename:   wfsel.sources.esa_lakes.getters.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.esa_lakes.getters.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
 from pathlib import Path
-from typing  import Literal
+from typing import Literal
 
 # Related Third-party Imports
 import pandas as pd
 
 # Local Application/Library Specific Imports
-from wfsel.sci.literals                 import FREEZING_POINT_OF_WATER_KELVIN
-from wfsel.sources.esa_lakes.literals   import (
-                                            ESA_LAKES_PRODUCT_COVERAGE_LOWER_BOUND,
-                                            ESA_LAKES_PRODUCT_COVERAGE_UPPER_BOUND,
-                                        )
-from wfsel.sources.esa_lakes.readers    import read_esa_lakes_product_csv
-from wfsel.io.finders                   import find_file_paths_by_extension
+from wfsel.io.finders import find_file_paths_by_extension
+from wfsel.sci.literals import FREEZING_POINT_OF_WATER_KELVIN
+from wfsel.sources.esa_lakes.literals import (
+    ESA_LAKES_PRODUCT_COVERAGE_LOWER_BOUND,
+    ESA_LAKES_PRODUCT_COVERAGE_UPPER_BOUND,
+)
+from wfsel.sources.esa_lakes.readers import read_esa_lakes_product_csv
 
 
 def get_all_years(
-    esa_lakes_id:                                               int,
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long:    pd.DataFrame,
+    esa_lakes_id: int,
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long: pd.DataFrame,
 ) -> list[int]:
     """
     Get all years of a lake by its id.
@@ -31,7 +31,7 @@ def get_all_years(
     ----------
     esa_lakes_id : int
         The ESA Lakes id
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long : pd.DataFrame
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long : pd.DataFrame
         The unpivoted ESA Lakes counts of distinct start days by year
         dataframe
 
@@ -40,23 +40,20 @@ def get_all_years(
     list[int]
         A list of years
     """
-    years   = (
-                esa_lakes_counts_of_distinct_start_days_by_year_df_long[
-                    esa_lakes_counts_of_distinct_start_days_by_year_df_long["esa_lakes_id"]
-                    == esa_lakes_id
-                ]
-                ["year"]
-                .astype(int)
-                .to_list()
-            )
+    dataframe = esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+        esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+            "esa_lakes_id"
+        ]
+        == esa_lakes_id
+    ]
 
-    return years
+    return dataframe["year"].astype(int).to_list()
 
 
 def _get_year_by_sort(
-    esa_lakes_id:                                               int,
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long:    pd.DataFrame,
-    sort_by:                                                    Literal["recent", "smoke"],
+    esa_lakes_id: int,
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long: pd.DataFrame,
+    sort_by: Literal["recent", "smoke"],
 ) -> int:
     """
     Get a year of a lake by its id and a sort strategy.
@@ -65,7 +62,7 @@ def _get_year_by_sort(
     ----------
     esa_lakes_id : int
         The ESA Lakes id
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long : pd.DataFrame
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long : pd.DataFrame
         The unpivoted ESA Lakes counts of distinct start days by year
         dataframe
     sort_by : Literal["recent", "smoke"]
@@ -82,12 +79,14 @@ def _get_year_by_sort(
         If the unpivoted ESA Lakes counts of distinct start days by year
         dataframe contains zero rows labeled by the ESA Lakes id
     """
-    group   = esa_lakes_counts_of_distinct_start_days_by_year_df_long[
-                esa_lakes_counts_of_distinct_start_days_by_year_df_long["esa_lakes_id"]
-                == esa_lakes_id
-            ]
+    dataframe = esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+        esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+            "esa_lakes_id"
+        ]
+        == esa_lakes_id
+    ]
 
-    if group.empty:
+    if dataframe.empty:
         message = "expected dataframe to have at least one row"
 
         raise ValueError(message)
@@ -98,20 +97,12 @@ def _get_year_by_sort(
         case "smoke":
             sort_columns = ["count_of_distinct_start_days", "year"]
 
-    year    = (
-                group
-                .sort_values(sort_columns)
-                .iloc[-1]
-                .astype(int)
-                ["year"]
-            )
-
-    return year
+    return dataframe.sort_values(sort_columns).iloc[-1]["year"].astype(int)
 
 
 def get_most_recent_year(
-    esa_lakes_id:                                               int,
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long:    pd.DataFrame,
+    esa_lakes_id: int,
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long: pd.DataFrame,
 ) -> int:
     """
     Get the most recent year of a lake by its id.
@@ -120,7 +111,7 @@ def get_most_recent_year(
     ----------
     esa_lakes_id : int
         The ESA Lakes id
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long : pd.DataFrame
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long : pd.DataFrame
         The unpivoted ESA Lakes counts of distinct start days by year
         dataframe
 
@@ -135,18 +126,16 @@ def get_most_recent_year(
         If the unpivoted ESA Lakes counts of distinct start days by year
         dataframe contains zero rows labeled by the ESA Lakes id
     """
-    year    = _get_year_by_sort(
-                esa_lakes_id,
-                esa_lakes_counts_of_distinct_start_days_by_year_df_long,
-                "recent",
-            )
-
-    return year
+    return _get_year_by_sort(
+        esa_lakes_id,
+        esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long,
+        "recent",
+    )
 
 
 def get_most_smoke_year(
-    esa_lakes_id:                                               int,
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long:    pd.DataFrame,
+    esa_lakes_id: int,
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long: pd.DataFrame,
 ) -> int:
     """
     Get the most smoke year of a lake by its id.
@@ -155,7 +144,7 @@ def get_most_smoke_year(
     ----------
     esa_lakes_id : int
         The ESA Lakes id
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long : pd.DataFrame
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long : pd.DataFrame
         The unpivoted ESA Lakes counts of distinct start days by year
         dataframe
 
@@ -170,19 +159,17 @@ def get_most_smoke_year(
         If the unpivoted ESA Lakes counts of distinct start days by year
         dataframe contains zero rows labeled by the ESA Lakes id
     """
-    year    = _get_year_by_sort(
-                esa_lakes_id,
-                esa_lakes_counts_of_distinct_start_days_by_year_df_long,
-                "smoke",
-            )
-
-    return year
+    return _get_year_by_sort(
+        esa_lakes_id,
+        esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long,
+        "smoke",
+    )
 
 
-def get_observations_ser(
-    esa_lakes_id:               int,
-    year:                       int,
-    esa_lakes_product_dir_path: Path,
+def get_observations_series(
+    esa_lakes_id: int,
+    year: int,
+    esa_lakes_product_directory_path: Path,
 ) -> pd.Series[float]:
     """
     Get an observations series of a lake by its id and a year.
@@ -193,7 +180,7 @@ def get_observations_ser(
         The ESA Lakes id
     year : int
         The year
-    esa_lakes_product_dir_path : Path
+    esa_lakes_product_directory_path : Path
         The ESA Lakes product directory path
 
     Returns
@@ -201,35 +188,52 @@ def get_observations_ser(
     pd.Series[float]
         An observations series
     """
-    dir_path    = esa_lakes_product_dir_path / str(year)
-    file_paths  = find_file_paths_by_extension(dir_path, "csv")
 
-    observations_ser_list = []
-
-    for file_path in file_paths:
-        product_df = read_esa_lakes_product_csv(file_path)
-
-        lake_surface_water_temperature_mean     = float(
-            product_df.loc[esa_lakes_id, "lake_surface_water_temperature_mean"],        # type: ignore[arg-type]
-        ) - FREEZING_POINT_OF_WATER_KELVIN
-        lake_surface_water_temperature_coverage = float(
-            product_df.loc[esa_lakes_id, "lake_surface_water_temperature_coverage"],    # type: ignore[arg-type]
+    def _compute_esa_lakes_product_dataframe_mean(
+        product_dataframe: pd.DataFrame,
+    ) -> float:
+        return (
+            float(
+                product_dataframe.loc[
+                    esa_lakes_id, "lake_surface_water_temperature_mean"
+                ],  # type: ignore[arg-type]
+            )
+            - FREEZING_POINT_OF_WATER_KELVIN
         )
 
+    def _compute_esa_lakes_product_dataframe_coverage(
+        product_dataframe: pd.DataFrame,
+    ) -> float:
+        return float(
+            product_dataframe.loc[
+                esa_lakes_id, "lake_surface_water_temperature_coverage"
+            ],  # type: ignore[arg-type]
+        )
+
+    directory_path = esa_lakes_product_directory_path / str(year)
+    file_paths = find_file_paths_by_extension(directory_path, "csv")
+
+    observations_series_list = []
+
+    for file_path in file_paths:
+        product_dataframe = read_esa_lakes_product_csv(file_path)
+        mean = _compute_esa_lakes_product_dataframe_mean(product_dataframe)
+        coverage = _compute_esa_lakes_product_dataframe_coverage(product_dataframe)
+
         if (
-                lake_surface_water_temperature_coverage >= ESA_LAKES_PRODUCT_COVERAGE_LOWER_BOUND
-            and lake_surface_water_temperature_coverage <= ESA_LAKES_PRODUCT_COVERAGE_UPPER_BOUND
+            coverage >= ESA_LAKES_PRODUCT_COVERAGE_LOWER_BOUND
+            and coverage <= ESA_LAKES_PRODUCT_COVERAGE_UPPER_BOUND
         ):
-            observations_ser_list.append(lake_surface_water_temperature_mean)
+            observations_series_list.append(mean)
         else:
-            observations_ser_list.append(float("nan"))
+            observations_series_list.append(float("nan"))
 
-    observations_ser    = pd.Series(
-                            observations_ser_list,
-                            pd.RangeIndex(
-                                1,
-                                len(observations_ser_list) + 1,
-                            ),
-                        )
+    indices = pd.RangeIndex(
+        1,
+        len(observations_series_list) + 1,
+    )
 
-    return observations_ser
+    return pd.Series(
+        observations_series_list,
+        indices,
+    )

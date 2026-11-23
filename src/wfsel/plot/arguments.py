@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.plot.arguments.py
-Author:     William Chuter-Davies
+Filename: wfsel.plot.arguments.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -19,11 +19,11 @@ def add_argument_dimension(
         The parser
     """
     parser.add_argument(
-        "-d", "--dimension",
-        type        = int,
-        required    = False,
-        choices     = [2, 3],
-        default     = 2,
+        "-d",
+        "--dimension",
+        default=2,
+        type=int,
+        choices=[2, 3],
     )
 
 
@@ -31,7 +31,7 @@ def add_argument_elevation(
     parser: ArgumentParser,
 ) -> None:
     """
-    Add a "elevation" argument to a parser.
+    Add an "elevation" argument to a parser.
 
     Parameters
     ----------
@@ -39,11 +39,10 @@ def add_argument_elevation(
         The parser
     """
     parser.add_argument(
-        "-e", "--elevation",
-        type        = float,
-        required    = False,
-        metavar     = "FLOAT",
-        default     = 45,
+        "-e",
+        "--elevation",
+        default=45,
+        type=float,
     )
 
 
@@ -51,7 +50,7 @@ def add_argument_azimuth(
     parser: ArgumentParser,
 ) -> None:
     """
-    Add a "azimuth" argument to a parser.
+    Add an "azimuth" argument to a parser.
 
     Parameters
     ----------
@@ -59,9 +58,8 @@ def add_argument_azimuth(
         The parser
     """
     parser.add_argument(
-        "-a", "--azimuth",
-        type        = float,
-        required    = False,
-        metavar     = "FLOAT",
-        default     = 45,
+        "-a",
+        "--azimuth",
+        default=45,
+        type=float,
     )

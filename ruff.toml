@@ -1,0 +1,20 @@
+indent-width = 4
+line-length = 79
+
+[lint]
+ignore = [
+  "ANN401",
+  "COM812",
+  "CPY001",
+  "D104",
+  "D205",
+  "D400",
+  "E501",
+  "TC001",
+  "TC002",
+  "TC003",
+]
+select = ["ALL"]
+
+[lint.pydocstyle]
+convention = "numpy"

@@ -1,6 +1,6 @@
 """
-Filename:   wfsel.sources.esa_lakes.readers.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.esa_lakes.readers.py
+Author: William Chuter-Davies
 """
 
 # Standard Library Imports
@@ -26,13 +26,11 @@ def read_esa_lakes_metadata_csv(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            esa_lakes_metadata_csv_path,
-            index_col   = "id",
-            delimiter   = ";",
-        )
-
-    return df
+    return pd.read_csv(
+        esa_lakes_metadata_csv_path,
+        index_col="id",
+        delimiter=";",
+    )
 
 
 def read_esa_lakes_product_csv(
@@ -54,12 +52,10 @@ def read_esa_lakes_product_csv(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            esa_lakes_product_csv_path,
-            index_col = "esa_lakes_id",
-        )
-
-    return df
+    return pd.read_csv(
+        esa_lakes_product_csv_path,
+        index_col="esa_lakes_id",
+    )
 
 
 def read_esa_lakes_counts_of_distinct_start_days_by_year_csv(
@@ -80,12 +76,10 @@ def read_esa_lakes_counts_of_distinct_start_days_by_year_csv(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            esa_lakes_counts_of_distinct_start_days_by_year_csv_path,
-            index_col = "esa_lakes_id",
-        )
-
-    return df
+    return pd.read_csv(
+        esa_lakes_counts_of_distinct_start_days_by_year_csv_path,
+        index_col="esa_lakes_id",
+    )
 
 
 def read_esa_lakes_hylak_field_values_csv(
@@ -104,12 +98,10 @@ def read_esa_lakes_hylak_field_values_csv(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            esa_lakes_hylak_field_values_csv_path,
-            index_col = "esa_lakes_id",
-        )
-
-    return df
+    return pd.read_csv(
+        esa_lakes_hylak_field_values_csv_path,
+        index_col="esa_lakes_id",
+    )
 
 
 def read_esa_lakes_high_smoke_year_observations_anomaly_csv(
@@ -131,12 +123,10 @@ def read_esa_lakes_high_smoke_year_observations_anomaly_csv(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            esa_lakes_high_smoke_year_observations_anomaly_csv_path,
-            index_col = "esa_lakes_id",
-        )
-
-    return df
+    return pd.read_csv(
+        esa_lakes_high_smoke_year_observations_anomaly_csv_path,
+        index_col="esa_lakes_id",
+    )
 
 
 def read_esa_lakes_low_smoke_year_observations_anomaly_csv(
@@ -158,9 +148,7 @@ def read_esa_lakes_low_smoke_year_observations_anomaly_csv(
     pd.DataFrame
         A dataframe
     """
-    df  = pd.read_csv(
-            esa_lakes_low_smoke_year_observations_anomaly_csv_path,
-            index_col = "esa_lakes_id",
-        )
-
-    return df
+    return pd.read_csv(
+        esa_lakes_low_smoke_year_observations_anomaly_csv_path,
+        index_col="esa_lakes_id",
+    )

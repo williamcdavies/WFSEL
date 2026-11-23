@@ -1,20 +1,20 @@
 """
-Filename:   wfsel.sources.esa_lakes.filters.py
-Author:     William Chuter-Davies
+Filename: wfsel.sources.esa_lakes.filters.py
+Author: William Chuter-Davies
 """
 
 # Related Third-party Imports
 import pandas as pd
 
 # Local Application/Library Specific Imports
-from wfsel.sources.esa_lakes.literals   import (
-                                            ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND,
-                                            ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND,
-                                        )
+from wfsel.sources.esa_lakes.literals import (
+    ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND,
+    ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND,
+)
 
 
-def filter_counts_of_distinct_start_days_by_year_df_long_by_upper_bound(
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long: pd.DataFrame,
+def filter_counts_of_distinct_start_days_by_year_dataframe_long_by_upper_bound(
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long: pd.DataFrame,
 ) -> pd.DataFrame:
     """
     Filter an unpivoted ESA Lakes counts of distinct start days by year
@@ -22,7 +22,7 @@ def filter_counts_of_distinct_start_days_by_year_df_long_by_upper_bound(
 
     Parameters
     ----------
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long : pd.DataFrame
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long : pd.DataFrame
         The unpivoted ESA Lakes counts of distinct start days by year
         dataframe
 
@@ -32,16 +32,16 @@ def filter_counts_of_distinct_start_days_by_year_df_long_by_upper_bound(
         A filtered unpivoted ESA Lakes counts of distinct start days by
         year dataframe
     """
-    df  = esa_lakes_counts_of_distinct_start_days_by_year_df_long[
-            esa_lakes_counts_of_distinct_start_days_by_year_df_long["count_of_distinct_start_days"]
-            >= ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND
+    return esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+        esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+            "count_of_distinct_start_days"
         ]
+        >= ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND
+    ]
 
-    return df
 
-
-def filter_counts_of_distinct_start_days_by_year_df_long_by_lower_bound(
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long: pd.DataFrame,
+def filter_counts_of_distinct_start_days_by_year_dataframe_long_by_lower_bound(
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long: pd.DataFrame,
 ) -> pd.DataFrame:
     """
     Filter an unpivoted ESA Lakes counts of distinct start days by year
@@ -49,7 +49,7 @@ def filter_counts_of_distinct_start_days_by_year_df_long_by_lower_bound(
 
     Parameters
     ----------
-    esa_lakes_counts_of_distinct_start_days_by_year_df_long : pd.DataFrame
+    esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long : pd.DataFrame
         The unpivoted ESA Lakes counts of distinct start days by year
         dataframe
 
@@ -59,9 +59,9 @@ def filter_counts_of_distinct_start_days_by_year_df_long_by_lower_bound(
         A filtered unpivoted ESA Lakes counts of distinct start days by
         year dataframe
     """
-    df  = esa_lakes_counts_of_distinct_start_days_by_year_df_long[
-            esa_lakes_counts_of_distinct_start_days_by_year_df_long["count_of_distinct_start_days"]
-            <= ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND
+    return esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+        esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
+            "count_of_distinct_start_days"
         ]
-
-    return df
+        <= ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND
+    ]
