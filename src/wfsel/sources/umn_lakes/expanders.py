@@ -31,7 +31,7 @@ def expand_umn_lakes_product_dataframe(
 
     timestamp_series = pd.to_datetime(
         dataframe[UMN_LAKES_PRODUCT_COLUMN_NAME_DATE],
-        format=DATE_FORMAT_YYYYMMDD
+        format=DATE_FORMAT_YYYYMMDD,
     )
 
     dataframe["_timestamp"] = timestamp_series
