@@ -31,13 +31,10 @@ def compute_gaussian_kde(
 
     fit = gaussian_kde(series_cleaned)
 
-    x_values_raw = np.linspace(
+    x_values = np.linspace(
         series_cleaned_min,
         series_cleaned_max,
     )
-    y_values_raw = fit(x_values_raw)
+    y_values = fit(x_values)
 
-    x_values = pd.Series(x_values_raw)
-    y_values = pd.Series(y_values_raw)
-
-    return x_values, y_values
+    return pd.Series(x_values), pd.Series(y_values)

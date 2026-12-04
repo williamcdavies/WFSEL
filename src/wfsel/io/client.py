@@ -23,11 +23,7 @@ def get(
     requests.Response
         A response
     """
-    response = requests.get(
-        url,
-        timeout=30,
-    )
-
+    response = requests.get(url, timeout=30)
     response.raise_for_status()
 
     return response
@@ -49,11 +45,7 @@ def post(
     requests.Response
         A response
     """
-    response = requests.post(
-        url,
-        timeout=30,
-    )
-
+    response = requests.post(url, timeout=30)
     response.raise_for_status()
 
     return response
@@ -75,11 +67,7 @@ def put(
     requests.Response
         A response
     """
-    response = requests.put(
-        url,
-        timeout=30,
-    )
-
+    response = requests.put(url, timeout=30)
     response.raise_for_status()
 
     return response

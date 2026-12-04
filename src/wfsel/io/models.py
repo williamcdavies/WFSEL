@@ -4,10 +4,10 @@ Author: William Chuter-Davies
 """
 
 # Standard Library Imports
+import json
+from dataclasses import asdict
 from dataclasses import dataclass
-
-# Local Application/Library Specific Imports
-from wfsel.time.utils import timestamp
+from typing import TextIO
 
 
 @dataclass(kw_only=True)
@@ -19,19 +19,15 @@ class CompletedProcessLog:
     stdout: str
     stderr: str
 
-    def __str__(self) -> str:
+    def to_json(self, file_object: TextIO) -> None:
         """
-        Return a string representation of a completed process log.
+        Write a CompletedProcessLog to a .json file.
 
-        Returns
-        -------
-        str
-            A string representation of a completed process log
+        Parameters
+        ----------
+        file_object : TextIO
+            The file object
         """
-        return (
-            f"{timestamp()}\n"
-            f"args:       {self.args}\n"
-            f"returncode: {self.returncode}\n"
-            f"stdout:     {self.stdout}\n"
-            f"stderr:     {self.stderr}\n"
-        )
+        json.dump(asdict(self), file_object)
+        file_object.write("\n")
+        file_object.flush()

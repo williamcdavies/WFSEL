@@ -7,7 +7,7 @@ Author: William Chuter-Davies
 from pathlib import Path
 
 
-def find_file_paths_by_extension(
+def find_file_paths_by_file_extension(
     directory_path: Path,
     file_extension: str,
 ) -> list[Path]:

@@ -7,15 +7,17 @@ Author: William Chuter-Davies
 import pandas as pd
 
 # Local Application/Library Specific Imports
-from wfsel.sources.umn_lakes.literals import UMN_LAKES_PRODUCT_COLUMN_NAME_DATE
-from wfsel.time.literals import DATE_FORMAT_YYYYMMDD
+from wfsel.sources.umn_lakes.enumerators import UMNLakesColumnName
+from wfsel.sources.umn_lakes.enumerators import UMNLakesColumnNameTime
+from wfsel.time.literals import DATE_FORMAT_YMD
 
 
-def expand_umn_lakes_product_dataframe(
+def expand_umn_lakes_product_dataframe_by_time(
     umn_lakes_product_dataframe: pd.DataFrame,
 ) -> pd.DataFrame:
     """
-    Expand a UMN Lakes product dataframe with columns "_timestamp".
+    Expand a UMN Lakes product dataframe with columns "_year" and
+    "_day_of_year".
 
     Parameters
     ----------
@@ -28,16 +30,13 @@ def expand_umn_lakes_product_dataframe(
         A UMN Lakes product dataframe
     """
     dataframe = umn_lakes_product_dataframe.copy()
-
+    
     timestamp_series = pd.to_datetime(
-        dataframe[UMN_LAKES_PRODUCT_COLUMN_NAME_DATE],
-        format=DATE_FORMAT_YYYYMMDD,
+        dataframe[UMNLakesColumnName.DATE],
+        format=DATE_FORMAT_YMD,
     )
 
-    dataframe["_timestamp"] = timestamp_series
-    dataframe["_year"] = timestamp_series.dt.year
-    dataframe["_month"] = timestamp_series.dt.month
-    dataframe["_day"] = timestamp_series.dt.day
-    dataframe["_doy"] = timestamp_series.dt.day_of_year
+    dataframe[UMNLakesColumnNameTime.YEAR] = timestamp_series.dt.year
+    dataframe[UMNLakesColumnNameTime.DAY_OF_YEAR] = timestamp_series.dt.day_of_year
 
     return dataframe

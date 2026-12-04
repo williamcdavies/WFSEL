@@ -6,10 +6,11 @@ Author: William Chuter-Davies
 # Related Third-party Imports
 import numpy as np
 import pandas as pd
+from typing import assert_never
 
 # Local Application/Library Specific Imports
 from wfsel.sources.esa_lakes.models import Season
-from wfsel.types import Statistic
+from wfsel.math.enumerators import Statistic
 
 
 def _compute_observations_series_list_statistic(
@@ -34,10 +35,12 @@ def _compute_observations_series_list_statistic(
     dataframe = pd.DataFrame(observations_series_list)
 
     match statistic:
-        case "mean":
+        case Statistic.MEAN:
             series = dataframe.mean(axis=0).astype(float)
-        case "std":
+        case Statistic.STD:
             series = dataframe.std(axis=0).astype(float)
+        case _:
+            assert_never(statistic)
 
     return series
 
@@ -60,7 +63,7 @@ def compute_observations_series_list_mean(
     """
     return _compute_observations_series_list_statistic(
         observations_series_list,
-        "mean",
+        Statistic.MEAN,
     )
 
 
@@ -83,7 +86,7 @@ def compute_observations_series_list_std(
     """
     return _compute_observations_series_list_statistic(
         observations_series_list,
-        "std",
+        Statistic.STD,
     )
 
 
@@ -120,10 +123,12 @@ def _compute_pre_season_statistic(
     pre_season_slice = season.observations_series.loc[start_index:stop_index]
 
     match statistic:
-        case "mean":
+        case Statistic.MEAN:
             pre_season_statistic = pre_season_slice.mean()
-        case "std":
+        case Statistic.STD:
             pre_season_statistic = pre_season_slice.std()
+        case _:
+            assert_never(statistic)
 
     if np.isnan(pre_season_statistic):
         return None
@@ -159,7 +164,7 @@ def compute_pre_season_mean(
         season,
         start,
         stop,
-        "mean",
+        Statistic.MEAN,
     )
 
 
@@ -192,5 +197,5 @@ def compute_pre_season_std(
         season,
         start,
         stop,
-        "std",
+        Statistic.STD,
     )

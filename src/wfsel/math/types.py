@@ -4,14 +4,7 @@ Author: William Chuter-Davies
 """
 
 # Standard Library Imports
-from typing import Literal
+from collections.abc import Callable
 
-type RejectionDirection = Literal[
-    "none",
-    "hi",
-    "lo",
-]
-type Scale = Literal[
-    "linear",
-    "log",
-]
+type BasisFunction = Callable[[float], float]
+type Basis = list[BasisFunction]

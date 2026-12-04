@@ -126,22 +126,21 @@ def query_hms_smokes_record_insert(
     connection : psycopg.Connection
         The connection
     """
-    records = [
-        {
-            "start_year": int(row.start_year),  # type: ignore[arg-type]
-            "start_day": int(row.start_day),  # type: ignore[arg-type]
-            "start_time": int(row.start_time),  # type: ignore[arg-type]
-            "end_year": int(row.end_year),  # type: ignore[arg-type]
-            "end_day": int(row.end_day),  # type: ignore[arg-type]
-            "end_time": int(row.end_time),  # type: ignore[arg-type]
-            "density": int(row.density),  # type: ignore[arg-type]
-            "geom": row.geom.wkt,  # type: ignore[attr-defined]
-        }
-        for row in noaa_hms_geodataframe.itertuples()
-    ]
-
     with connection.cursor() as cursor:
         cursor.executemany(
             HMS_SMOKES_RECORD_INSERT_QUERY,
-            records,
+            [
+                {
+                    "start_year": int(row.start_year),  # type: ignore[arg-type]
+                    "start_day": int(row.start_day),  # type: ignore[arg-type]
+                    "start_time": int(row.start_time),  # type: ignore[arg-type]
+                    "end_year": int(row.end_year),  # type: ignore[arg-type]
+                    "end_day": int(row.end_day),  # type: ignore[arg-type]
+                    "end_time": int(row.end_time),  # type: ignore[arg-type]
+                    "density": int(row.density),  # type: ignore[arg-type]
+                    "geom": row.geom.wkt,  # type: ignore[attr-defined]
+                }
+                for row
+                in noaa_hms_geodataframe.itertuples()
+            ],
         )

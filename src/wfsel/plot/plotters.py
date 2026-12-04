@@ -19,8 +19,7 @@ from wfsel.plot.computers import compute_gaussian_kde
 
 def plot_gaussian_kde_2d(
     axes: Axes,
-    *,
-    series: pd.Series,
+    series: pd.Series[float],
     **kwargs: Any,
 ) -> None:
     """
@@ -32,8 +31,6 @@ def plot_gaussian_kde_2d(
         The axes
     series : pd.Series[float]
         The series
-    **kwargs : Any
-        Additional keyword arguments passed to axes.plot
     """
     x_values, y_values = compute_gaussian_kde(series)
 
@@ -46,9 +43,9 @@ def plot_gaussian_kde_2d(
 
 def plot_gaussian_kde_3d(
     axes: Axes,
-    *,
-    series: pd.Series,
+    series: pd.Series[float],
     z_values: pd.Series[float],
+    z_direction: str,
     **kwargs: Any,
 ) -> None:
     """
@@ -62,8 +59,8 @@ def plot_gaussian_kde_3d(
         The series
     z_values : pd.Series[float]
         The z-values
-    **kwargs : Any
-        Additional keyword arguments passed to axes.plot
+    z_direction : str
+        The z-direction
     """
     x_values, y_values = compute_gaussian_kde(series)
 
@@ -71,14 +68,13 @@ def plot_gaussian_kde_3d(
         x_values,
         y_values,
         zs=z_values,
-        zdir="y",
+        zdir=z_direction,
         **kwargs,
     )
 
 
 def plot_colorbar(
     axes: Axes,
-    *,
     colour_map: mcolors.Colormap,
     value_min: int,
     value_max: int,

@@ -40,14 +40,12 @@ def build_figure(
         The list of plotter functions
     decorator_functions : list[Callable[[Axes], None]]
         The list of decorator functions
-    padding : float
-        The padding
-    vertical_padding : float or None
-        The vertical padding
-    horizontal_padding : float or None
-        The horizontal padding
-    **kwargs : Any
-        Additional keyword arguments passed to plt.subplots
+    padding : float, optional
+        The padding, by default MATPLOTLIB_DEFAULT_PADDING
+    vertical_padding : float | None, optional
+        The vertical padding, by default None
+    horizontal_padding : float | None, optional
+        The horizontal padding, by default None
 
     Returns
     -------

@@ -10,29 +10,6 @@ from pathlib import Path
 import pandas as pd
 
 
-def read_esa_lakes_metadata_csv(
-    esa_lakes_metadata_csv_path: Path,
-) -> pd.DataFrame:
-    """
-    Read "metadata.csv" (or similar) into a dataframe.
-
-    Parameters
-    ----------
-    esa_lakes_metadata_csv_path : Path
-        The path to "metadata.csv" (or similar)
-
-    Returns
-    -------
-    pd.DataFrame
-        A dataframe
-    """
-    return pd.read_csv(
-        esa_lakes_metadata_csv_path,
-        index_col="id",
-        delimiter=";",
-    )
-
-
 def read_esa_lakes_product_csv(
     esa_lakes_product_csv_path: Path,
 ) -> pd.DataFrame:
@@ -58,17 +35,41 @@ def read_esa_lakes_product_csv(
     )
 
 
+def read_esa_lakes_metadata_csv(
+    esa_lakes_metadata_csv_path: Path,
+) -> pd.DataFrame:
+    """
+    Read "metadata.csv" (or similar) into a dataframe.
+
+    Parameters
+    ----------
+    esa_lakes_metadata_csv_path : Path
+        The path to "metadata.csv" (or similar)
+
+    Returns
+    -------
+    pd.DataFrame
+        A dataframe
+    """
+    return pd.read_csv(
+        esa_lakes_metadata_csv_path,
+        index_col="id",
+        delimiter=";",
+    )
+
+
 def read_esa_lakes_counts_of_distinct_start_days_by_year_csv(
     esa_lakes_counts_of_distinct_start_days_by_year_csv_path: Path,
 ) -> pd.DataFrame:
     """
-    Read "esa_counts_of_distinct_start_days_by_year.csv" (or similar)
-    into a dataframe.
+    Read "esa_lakes_counts_of_distinct_start_days_by_year.csv" (or
+    similar) into a dataframe.
 
     Parameters
     ----------
     esa_lakes_counts_of_distinct_start_days_by_year_csv_path : Path
-        The path to "esa_counts_of_distinct_start_days_by_year.csv" (or
+        The path to
+        "esa_lakes_counts_of_distinct_start_days_by_year.csv" (or
         similar)
 
     Returns

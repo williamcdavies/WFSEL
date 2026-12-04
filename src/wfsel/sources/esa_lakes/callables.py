@@ -11,51 +11,15 @@ import pandas as pd
 
 # Local Application/Library Specific Imports
 from wfsel.sources.esa_lakes.models import Season
-from wfsel.types import (
-    Direction,
-    Edge,
-)
-
-
-def apply_season_function(
-    observations_series: pd.Series[float],
-    season_function: Callable[[], tuple[int, int] | None],
-) -> Season | None:
-    """
-    Construct a season with a season function.
-
-    Parameters
-    ----------
-    observations_series : pd.Series[float]
-        The observations series
-    season_function : Callable[[], tuple[int, int]  |  None]
-        The season function
-
-    Returns
-    -------
-    Season | None
-        A season, or None if the season function fails
-    """
-    season_function_result = season_function()
-
-    if season_function_result is None:
-        return None
-
-    first, last = season_function_result
-
-    return Season(
-        observations_series=observations_series,
-        first=first,
-        last=last,
-    )
+from wfsel.emumerators import IterationDirection
 
 
 def season_function_sliding_window(
     distinct_labels_series: pd.Series[int],
     *,
-    window_width: int,
-    window_trigger: int,
-    window_edge: Edge,
+    window_width: int = 7,
+    window_trigger: int = 3,
+    window_edge: str = "left",
 ) -> tuple[int, int] | None:
     """
     Season function: sliding window.
@@ -64,28 +28,30 @@ def season_function_sliding_window(
     ----------
     distinct_labels_series : pd.Series[int]
         The distinct labels series
-    window_width : int
-        The window width
-    window_trigger : int
-        The window trigger
-    window_edge : Edge
-        The window edge
+    window_width : int, optional
+        The window width, by default 7
+    window_trigger : int, optional
+        The window trigger, by default 3
+    window_edge : str, optional
+        The window edge, by default "left"
 
     Returns
     -------
     tuple[int, int] | None
         A (first, last) pair, or None if no valid pair was found
+
+    Raises
+    ------
+    ValueError
+        If window_edge is not in ["left", "right"]
     """
 
     def _compute_extent(
-        direction: Direction,
+        iteration_direction: IterationDirection,
     ) -> int | None:
-        indices = range(
-            window_trigger - 1,
-            len(distinct_labels_series),
-        )
+        indices = range(window_trigger - 1, len(distinct_labels_series))
 
-        if direction == "reverse":
+        if iteration_direction == IterationDirection.REVERSE:
             indices = reversed(indices)
 
         for i in indices:
@@ -105,8 +71,8 @@ def season_function_sliding_window(
 
         return None
 
-    first = _compute_extent("forward")
-    last = _compute_extent("reverse")
+    first = _compute_extent(IterationDirection.FORWARD)
+    last = _compute_extent(IterationDirection.REVERSE)
 
     if first is None or last is None:
         return None
@@ -116,7 +82,6 @@ def season_function_sliding_window(
 
 def season_function_interest(
     season: Season,
-    *,
     lookback: int,
     lookahead: int,
 ) -> tuple[int, int] | None:

@@ -11,6 +11,7 @@ from matplotlib.axes import Axes
 def set_axes_limits_to_geodataframe_total_bounds(
     axes: Axes,
     geodataframe: gpd.GeoDataFrame,
+    *,
     padding: float = 1,
 ) -> None:
     """
@@ -22,8 +23,8 @@ def set_axes_limits_to_geodataframe_total_bounds(
         The axes
     geodataframe : gpd.GeoDataFrame
         The geodataframe
-    padding : float
-        The padding
+    padding : float, optional
+        The padding, by default 1
     """
     min_x, min_y, max_x, max_y = geodataframe.total_bounds
 

@@ -4,10 +4,8 @@ Author: William Chuter-Davies
 """
 
 # Standard Library Imports
-from datetime import (
-    UTC,
-    datetime,
-)
+from datetime import UTC
+from datetime import datetime
 
 
 def timestamp() -> str:

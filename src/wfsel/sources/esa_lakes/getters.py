@@ -11,12 +11,10 @@ from typing import Literal
 import pandas as pd
 
 # Local Application/Library Specific Imports
-from wfsel.io.finders import find_file_paths_by_extension
+from wfsel.io.finders import find_file_paths_by_file_extension
 from wfsel.sci.literals import FREEZING_POINT_OF_WATER_KELVIN
-from wfsel.sources.esa_lakes.literals import (
-    ESA_LAKES_PRODUCT_COVERAGE_LOWER_BOUND,
-    ESA_LAKES_PRODUCT_COVERAGE_UPPER_BOUND,
-)
+from wfsel.sources.esa_lakes.literals import ESA_LAKES_PRODUCT_COVERAGE_LOWER_BOUND
+from wfsel.sources.esa_lakes.literals import ESA_LAKES_PRODUCT_COVERAGE_UPPER_BOUND
 from wfsel.sources.esa_lakes.readers import read_esa_lakes_product_csv
 
 
@@ -211,9 +209,9 @@ def get_observations_series(
         )
 
     directory_path = esa_lakes_product_directory_path / str(year)
-    file_paths = find_file_paths_by_extension(directory_path, "csv")
+    file_paths = find_file_paths_by_file_extension(directory_path, "csv")
 
-    observations_series_list = []
+    observations = []
 
     for file_path in file_paths:
         product_dataframe = read_esa_lakes_product_csv(file_path)
@@ -224,16 +222,10 @@ def get_observations_series(
             coverage >= ESA_LAKES_PRODUCT_COVERAGE_LOWER_BOUND
             and coverage <= ESA_LAKES_PRODUCT_COVERAGE_UPPER_BOUND
         ):
-            observations_series_list.append(mean)
+            observations.append(mean)
         else:
-            observations_series_list.append(float("nan"))
+            observations.append(float("nan"))
 
-    indices = pd.RangeIndex(
-        1,
-        len(observations_series_list) + 1,
-    )
+    indices = pd.RangeIndex(1, len(observations) + 1)
 
-    return pd.Series(
-        observations_series_list,
-        indices,
-    )
+    return pd.Series(observations, indices)

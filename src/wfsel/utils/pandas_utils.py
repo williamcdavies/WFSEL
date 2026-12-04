@@ -32,14 +32,8 @@ def build_mask_from_index_series(
     pd.Series[int]
         A mask series
     """
-    indices = pd.RangeIndex(
-        start,
-        stop
-    )
-    mask = pd.Series(
-        0,
-        indices
-    )
+    indices = pd.RangeIndex(start, stop)
+    mask = pd.Series(0, indices)
 
     mask.loc[index_series] = 1
 

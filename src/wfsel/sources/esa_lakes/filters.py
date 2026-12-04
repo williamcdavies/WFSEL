@@ -7,10 +7,8 @@ Author: William Chuter-Davies
 import pandas as pd
 
 # Local Application/Library Specific Imports
-from wfsel.sources.esa_lakes.literals import (
-    ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND,
-    ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND,
-)
+from wfsel.sources.noaa_hms.literals import NOAA_HMS_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND
+from wfsel.sources.noaa_hms.literals import NOAA_HMS_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND
 
 
 def filter_counts_of_distinct_start_days_by_year_dataframe_long_by_upper_bound(
@@ -36,7 +34,7 @@ def filter_counts_of_distinct_start_days_by_year_dataframe_long_by_upper_bound(
         esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
             "count_of_distinct_start_days"
         ]
-        >= ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND
+        >= NOAA_HMS_COUNT_OF_DISTINCT_START_DAYS_UPPER_BOUND
     ]
 
 
@@ -63,5 +61,5 @@ def filter_counts_of_distinct_start_days_by_year_dataframe_long_by_lower_bound(
         esa_lakes_counts_of_distinct_start_days_by_year_dataframe_long[
             "count_of_distinct_start_days"
         ]
-        <= ESA_LAKES_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND
+        <= NOAA_HMS_COUNT_OF_DISTINCT_START_DAYS_LOWER_BOUND
     ]

@@ -7,11 +7,11 @@ Author: William Chuter-Davies
 from typing import Any
 
 
-def keys_are_same(
+def keys_are_equivalent(
     *dicts: dict[Any, Any],
 ) -> bool:
     """
-    Validate the key set similarity of dictionaries.
+    Validate the key equivalence of dictionaries.
 
     Parameters
     ----------
@@ -21,7 +21,7 @@ def keys_are_same(
     Returns
     -------
     bool
-        True if all keys sets are similar, False otherwise
+        True if all keys sets are equivalent, False otherwise
     """
     frozensets = [
         frozenset(d.keys())

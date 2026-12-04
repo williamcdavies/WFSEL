@@ -5,11 +5,9 @@ Author: William Chuter-Davies
 
 # Standard Library Imports
 import logging
-from argparse import (
-    ArgumentParser,
-    Namespace,
-    _SubParsersAction,
-)
+from argparse import ArgumentParser
+from argparse import Namespace
+from argparse import _SubParsersAction
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -51,8 +49,8 @@ def build_parser(
 
 def build_subparser(
     action: _SubParsersAction,
-    *,
     name: str,
+    *,
     positional_arguments: list[Callable[[ArgumentParser], None]] | None = None,
     optional_arguments: list[Callable[[ArgumentParser], None]] | None = None,
 ) -> ArgumentParser:
@@ -105,19 +103,10 @@ def arguments_are_valid(
     bool
         True if all arguments are valid, False otherwise
     """
-    for (
-        argument_name,
-        validator,
-    ) in argument_name_to_validator.items():
-        argument_value = getattr(
-            arguments,
-            argument_name,
-        )
+    for (argument_name, validator) in argument_name_to_validator.items():
+        argument_value = getattr(arguments, argument_name)
 
-        if not validator(
-            argument_name,
-            argument_value,
-        ):
+        if not validator(argument_name, argument_value):
             return False
 
     return True

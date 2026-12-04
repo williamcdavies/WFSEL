@@ -65,10 +65,7 @@ def comprehend_esa_lakes_column_name_list(
     list[str]
         A list of column names
     """
-    indices = range(
-        esa_lakes_week_first,
-        esa_lakes_week_last + 1,
-    )
+    indices = range(esa_lakes_week_first, esa_lakes_week_last + 1)
 
     return [
         f"w_{i}"

@@ -6,6 +6,9 @@ Author: William Chuter-Davies
 # Standard Library Imports
 from argparse import ArgumentParser
 
+# Local Application/Library Specific Imports
+from wfsel.geo.literals import TWO_LETTER_STATE_AND_POSSESSION_ABBREVIATIONS
+
 
 def add_argument_stusps(
     parser: ArgumentParser,
@@ -19,9 +22,10 @@ def add_argument_stusps(
         The parser
     """
     parser.add_argument(
-        "-s",
+        "-s"
         "--stusps",
         nargs="+",
+        default="MN",
         type=str,
-        required=True,
+        choices=TWO_LETTER_STATE_AND_POSSESSION_ABBREVIATIONS.keys(),
     )
