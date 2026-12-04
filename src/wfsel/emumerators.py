@@ -7,6 +7,6 @@ Author: William Chuter-Davies
 from enum import StrEnum
 
 
-class IterationDirection(StrEnum):
+class IterationDirection(StrEnum):  # noqa: D101
     FORWARD = "forward"
     REVERSE = "reverse"

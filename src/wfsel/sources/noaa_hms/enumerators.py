@@ -7,7 +7,7 @@ Author: William Chuter-Davies
 from enum import IntEnum
 
 
-class NOAAHMSDensity(IntEnum):
+class NOAAHMSDensity(IntEnum):  # noqa: D101
     NA = 0
     LIGHT = 1
     MEDIUM = 2

@@ -103,7 +103,7 @@ def arguments_are_valid(
     bool
         True if all arguments are valid, False otherwise
     """
-    for (argument_name, validator) in argument_name_to_validator.items():
+    for argument_name, validator in argument_name_to_validator.items():
         argument_value = getattr(arguments, argument_name)
 
         if not validator(argument_name, argument_value):

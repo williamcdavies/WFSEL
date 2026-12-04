@@ -22,7 +22,7 @@ def add_argument_stusps(
         The parser
     """
     parser.add_argument(
-        "-s"
+        "-s",
         "--stusps",
         nargs="+",
         default="MN",

@@ -3,9 +3,6 @@ Filename: wfsel.sources.esa_lakes.callables.py
 Author: William Chuter-Davies
 """
 
-# Standard Library Imports
-from collections.abc import Callable
-
 # Related Third-party Imports
 import pandas as pd
 

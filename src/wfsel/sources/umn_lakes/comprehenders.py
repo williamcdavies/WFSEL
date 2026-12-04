@@ -40,7 +40,7 @@ def comprehend_umn_lakes_product_dataframes(
 
 def comprehend_umns_lakes_product_dataframes_expanded_by_time(
     umn_lakes_product_dataframes: list[pd.DataFrame],
-) -> list [pd.DataFrame]:
+) -> list[pd.DataFrame]:
     """
     Comprehend a list of expanded product dataframes from a list of
     product dataframes

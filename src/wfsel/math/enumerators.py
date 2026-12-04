@@ -7,12 +7,12 @@ Author: William Chuter-Davies
 from enum import StrEnum
 
 
-class RejectionDirection(StrEnum):
+class RejectionDirection(StrEnum):  # noqa: D101
     NONE = "none"
     HI = "hi"
     LO = "lo"
 
 
-class Statistic(StrEnum):
+class Statistic(StrEnum):  # noqa: D101
     MEAN = "mean"
     STD = "std"

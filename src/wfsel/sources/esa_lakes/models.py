@@ -66,6 +66,21 @@ class Season:
         observations_series: pd.Series[float],
         season_function: Callable[[], tuple[int, int] | None],
     ) -> Season | None:
+        """
+        Construct a Season from a season function.
+
+        Parameters
+        ----------
+        observations_series : pd.Series[float]
+            The observations series
+        season_function : Callable[[], tuple[int, int]  |  None]
+            The season function
+
+        Returns
+        -------
+        Season | None
+            A Season, or None if construction fails
+        """
         result = season_function()
 
         if result is None:

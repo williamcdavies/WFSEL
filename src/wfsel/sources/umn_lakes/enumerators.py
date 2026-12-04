@@ -8,26 +8,26 @@ from enum import IntEnum
 from enum import StrEnum
 
 
-class UMNLakesField(StrEnum):
+class UMNLakesField(StrEnum):  # noqa: D101
     A4 = "2m0iA4"
     CL = "2m0iCL"
     SD = "2m0iSD"
 
 
-class UMNLakesGlobPattern(StrEnum):
+class UMNLakesGlobPattern(StrEnum):  # noqa: D101
     A4 = "**/*A4.tsv"
     CL = "**/*CL.tsv"
     SD = "**/*SD.tsv"
 
 
-class UMNLakesFilenamePart(IntEnum):
+class UMNLakesFilenamePart(IntEnum):  # noqa: D101
     SENSOR = 0
     STATE = 1
     YEAR = 2
     FIELD = 3
 
 
-class UMNLakesColumnName(StrEnum):
+class UMNLakesColumnName(StrEnum):  # noqa: D101
     FIELD = "Field"
     DATE = "Date"
     UNMLKNUM = "unmlknum"
@@ -44,6 +44,6 @@ class UMNLakesColumnName(StrEnum):
     GEOM_TYPE = "Geom_Type"
 
 
-class UMNLakesColumnNameTime(StrEnum):
+class UMNLakesColumnNameTime(StrEnum):  # noqa: D101
     YEAR = "_year"
     DAY_OF_YEAR = "_day_of_year"
